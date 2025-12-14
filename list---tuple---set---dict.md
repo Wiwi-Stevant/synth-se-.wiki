@@ -37,3 +37,10 @@ let js_obj = { nom: "Alice", age: 25 };
 let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 ```
 # Tableau comparatif :
+
+| Python | JS | Ordonné | Modifiable | Doublons | Usage principal |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| list | arrey | V | V | V | V |
+| tuple| ... | V | V | V | V |
+| set | set | V | V | V | V |
+| dict | object | V | V | V | V |
