@@ -12,8 +12,8 @@ multiples serveurs pour des réseaux complexes.
 * **Problématique traitée:** L'adressage *IP* lors de la mise en place d'un réseau
 d'entreprise.
 * **Configuration *IP* statique:**
-* Préférée pour les serveurs.
-* Raisons: stabilité, adresse constante, indépendance d'autres services.
+ * Préférée pour les serveurs.
+ * Raisons: stabilité, adresse constante, indépendance d'autres services.
 * **Configuration *IP* dynamique:**
 * Préférée pour les utilisateurs.
 * Évite la configuration manuelle pour chaque nouvelle machine.
