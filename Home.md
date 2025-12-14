@@ -19,7 +19,10 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 # Électronique Digital : 
 ## Puce : 
 
-## ...
+## Théorie : 
+### Chap 1 -> 3 : 
+
+### Chap 4
 
 # Signeaux II : 
 
