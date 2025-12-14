@@ -3,7 +3,7 @@
 * [TCP](https://github.com/Wiwi-Stevant/synth-se-/wiki/TCP)
 * [UDP](https://github.com/Wiwi-Stevant/synth-se-/wiki/UDP)
 ### NoteBookLM : 
-lien vers le [notebookLM TCP et UDP](url)
+lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac6767a1-5840-441f-91fd-da3a30daea01)
 
 ## couche applicative 
 * [DHCP](https://github.com/Wiwi-Stevant/synth-se-/wiki/DHCP)
@@ -14,4 +14,4 @@ lien vers le [notebookLM TCP et UDP](url)
 ### NoteBookLM : 
 * [DHCP et DNS](https://notebooklm.google.com/notebook/3d653f8b-bd2e-4d1d-b737-20fa22ea5718)
 * [Web](https://notebooklm.google.com/notebook/e0a941a2-c182-47cf-8db9-51e9c3b02b2a)
-* [Mail](url)
+* [Mail](https://notebooklm.google.com/notebook/857f624d-ceba-4660-8730-2bff2e6768da)
