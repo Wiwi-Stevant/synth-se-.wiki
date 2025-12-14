@@ -6,9 +6,9 @@ vers des versions sécurisées (HTTPS) et plus performantes (HTTP/2, HTTP/3).
 ## 3.3. Le World Wide Web
 - **Modèle**: Client/serveur.
 - **Composants clés**:
-- **Format de document**: HTML (HyperText Markup Language).
-- **Système d'adressage**: URI (Uniform Resource Identifier).
-- **Protocole d'échange**: HTTP (HyperText Transfer Protocol).
+  - **Format de document**: HTML (HyperText Markup Language).
+  - **Système d'adressage**: URI (Uniform Resource Identifier).
+  - **Protocole d'échange**: HTTP (HyperText Transfer Protocol).
 - **Évolution d'HTTP**: De la version 0.9 aux versions sécurisées (HTTPS), 2 et 3,
 avec une prédominance historique de HTTP/1.1.
 ### Les URI
@@ -16,17 +16,17 @@ Un *Uniform Resource Identifier (URI)* est une chaîne de caractères pour ident
 localiser une ressource sur le web.
 - **RFC**: Défini dans le *RFC 3986*.
 - **Types d'URI**:
-- **URL (Uniform Resource Locator)**: Identifie et *localise* une ressource.
-- **URN (Uniform Resource Name)**: Identifie une ressource de manière unique et
+  - **URL (Uniform Resource Locator)**: Identifie et *localise* une ressource.
+  - **URN (Uniform Resource Name)**: Identifie une ressource de manière unique et
 persistante, sans indiquer sa localisation (ex: *ISBN* d'un livre).
 - **Composition d'un URI**:
 1. **Schéma (scheme)**: Obligatoire, donne un cadre d'interprétation (ex: `http`,
 `ftp`, `mailto`, `tel`). Terminé par `:`.
 2. **Champ d'autorité (non obligatoire)**: Identifie la partie responsable. Commence
 par `//`, contient:
-- Identifiant utilisateur (facultatif, suivi de `@`).
-- Hôte (nom DNS, adresse IPv4/IPv6, IPv6 entre crochets).
-- Numéro de port (facultatif, précédé de `: `).
+  - Identifiant utilisateur (facultatif, suivi de `@`).
+  - Hôte (nom DNS, adresse IPv4/IPv6, IPv6 entre crochets).
+  - Numéro de port (facultatif, précédé de `: `).
 3. **Chemin d'accès (obligatoire)**: Similaire aux systèmes de fichiers UNIX, mais
 ne reflète pas nécessairement une hiérarchie physique sur le serveur.
 4. **Composant "query" (optionnel)**: Débutant par `?`, contient des informations
@@ -42,22 +42,22 @@ des documents web.
 ```html
 <!DOCTYPE html>
 <html>
-<head>
-<title>Titre du document</title>
-</head>
-<body>
-<h1>Titre de section 1</h1>
-<p>Paragraphe de texte, faisant référence à une <a href="https://
+  <head>
+    <title>Titre du document</title>
+  </head>
+  <body>
+    <h1>Titre de section 1</h1>
+    <p>Paragraphe de texte, faisant référence à une <a href="https://
 www.somewhere.out/page.html">ressource</a>.</p>
-</body>
+  </body>
 </html>
 ```
 ### Le protocole HTTP
 - **HTTP (HyperText Transport Protocol)**: Protocole client/serveur basé sur des
 échanges textuels, utilisant *TCP* pour un transport fiable.
 - **Ports par défaut**:
-- **HTTP**: *TCP 80*.
-- **HTTPS (sécurisé par TLS)**: *TCP 443*.
+  - **HTTP**: *TCP 80*.
+  - **HTTPS (sécurisé par TLS)**: *TCP 443*.
 - **Standardisation**: *RFC 3112* pour HTTP/1.1.
 #### Format des messages
 Deux types de messages: requêtes (client vers serveur) et réponses (serveur vers
@@ -65,37 +65,37 @@ client).
 ##### Requêtes HTTP
 Contiennent trois éléments:
 1. **Première ligne**:
-- *Méthode*: Type de requête (GET, POST, PUT, DELETE, HEAD, etc.).
-- *URI*: Du document demandé.
-- *Version d'HTTP*: Utilisée par le client.
+  - *Méthode*: Type de requête (GET, POST, PUT, DELETE, HEAD, etc.).
+  - *URI*: Du document demandé.
+  - *Version d'HTTP*: Utilisée par le client.
 2. **En-tête**: Paramètres optionnels (obligatoire `Host` depuis HTTP/1.1). Terminé
 par une ligne vide.
-- *Host*: Nom DNS du serveur.
-- *If-modified-since*: Demande la ressource si modifiée.
-- *Referrer*: URI du document source du lien.
-- Champs MIME: `Content-Length`, `Content-Type` (ex: `text/html`), `Content-
+  - *Host*: Nom DNS du serveur.
+  - *If-modified-since*: Demande la ressource si modifiée.
+  - *Referrer*: URI du document source du lien.
+  - Champs MIME: `Content-Length`, `Content-Type` (ex: `text/html`), `Content-
 Encoding` (ex: `x-gzip`).
 3. **Document MIME facultatif**: Corps de la requête.
 ##### Réponses HTTP
 Contiennent trois parties:
 1. **Ligne de statut**:
-- *Version d'HTTP*: Utilisée par le serveur.
-- *Code de statut*: Numéro à trois chiffres (ex: `200 OK`).
-- *Explication textuelle* (optionnelle).
+  - *Version d'HTTP*: Utilisée par le serveur.
+  - *Code de statut*: Numéro à trois chiffres (ex: `200 OK`).
+  - *Explication textuelle* (optionnelle).
 2. **En-tête**: Similaire à la requête, terminé par une ligne vide.
-- *Date*: Timestamp de la réponse.
-- *Server*: Logiciel serveur.
-- *Last-Modified*: Date de dernière modification.
-- Champs MIME: `Content-Encoding`, `Content-Length`, `Content-Type`.
+  - *Date*: Timestamp de la réponse.
+  - *Server*: Logiciel serveur.
+  - *Last-Modified*: Date de dernière modification.
+  - Champs MIME: `Content-Encoding`, `Content-Length`, `Content-Type`.
 3. **Document MIME (le cas échéant)**: Ressource demandée.
 **Codes de statut HTTP (premier chiffre)**:
-- **1xx**: Informatif.
-- **2xx**: Succès (ex: *200 OK*, *201 Created*).
-- **3xx**: Redirection (ex: *301 Moved Permanently*).
-- **4xx**: Erreur côté client (ex: *400 Bad Request*, *401 Unauthorized*, *404 Not
+  - **1xx**: Informatif.
+  - **2xx**: Succès (ex: *200 OK*, *201 Created*).
+  - **3xx**: Redirection (ex: *301 Moved Permanently*).
+  - **4xx**: Erreur côté client (ex: *400 Bad Request*, *401 Unauthorized*, *404 Not
 Found*).
-- **5xx**: Erreur côté serveur (ex: *500 Internal Server Error*).
-- *Note*: *418 I'm a teapot* est un code non standard, hérité de *RFC2324*.
+  - **5xx**: Erreur côté serveur (ex: *500 Internal Server Error*).
+  - *Note*: *418 I'm a teapot* est un code non standard, hérité de *RFC2324*.
 #### Analyse d'un échange HTTP (Exemple *neverssl.com*)
 - **Client**: `192.168.1.8` (port `49707`).
 - **Serveur**: `34.223.124.45` (port `80`).
