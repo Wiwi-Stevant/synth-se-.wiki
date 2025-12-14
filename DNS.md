@@ -129,11 +129,13 @@ la recherche complète).
 * Les requêtes du résolveur vers les serveurs DNS publics sont *itératives* (ils
 répondent avec des informations connues ou des redirections).
 * Différences entre Résolveur et Serveur de noms :
+
 | Caractéristique | Serveur de noms public | Résolveur |
 | :-------------------------- | :--------------------- | :------------------------- |
 | Origine requêtes acceptées | Tout Internet | Uniquement postes du réseau|
 | Requêtes traitées | Uniquement pour sa zone| N'importe lesquelles |
 | Accepte requêtes récursives | Non | Oui |
+
 * **Cache DNS :**
 * Mécanisme pour réduire le trafic et la charge sur les serveurs DNS en stockant
 les informations obtenues.
@@ -175,17 +177,13 @@ ns1 IN A 192.168.0.1
 www IN A 192.168.0.3
 ```
 * Comparaison des serveurs DNS en environnement d'entreprise :
-| Caractéristique | Serveur de noms public | Serveur de noms interne |
-Résolveur |
-| :-------------------------- | :-------------------------- | :----------------------------
-| :---------------------------------- |
-| Origine requêtes acceptées | Tout Internet | Uniquement postes du réseau
-interne | Uniquement postes du réseau interne |
-| Requêtes traitées | Uniquement pour la zone publique (IP publiques) |
-Uniquement pour la zone interne (IP privées) | - Zone interne : Redirige vers NS interne.
-<br> - Internet : Requêtes itératives. |
-| Accepte requêtes récursives | Non | Non | Oui
-|
+
+| Caractéristique | Serveur de noms public | Serveur de noms interne | Résolveur |
+| :-------------------------- | :-------------------------- | :---------------------------- | :---------------------------------- |
+| Origine requêtes acceptées | Tout Internet | Uniquement postes du réseau interne | Uniquement postes du réseau interne |
+| Requêtes traitées | Uniquement pour la zone publique (IP publiques) | Uniquement pour la zone interne (IP privées) | - Zone interne : Redirige vers NS interne. <br> - Internet : Requêtes itératives. |
+| Accepte requêtes récursives | Non | Non | Oui |
+
 * **DNS inverse (Reverse DNS) :**
 * Permet de récupérer le nom de machine à partir d'une adresse IP.
 * Utile pour l'administration (logs), la sécurité (authentification de serveurs mail) et
