@@ -1,1 +1,5 @@
-[Puce_.pdf](https://github.com/user-attachments/files/24154681/Puce_.pdf)
+
+<img width="765" height="1000" alt="image" src="https://github.com/user-attachments/assets/3a29544b-cfbd-4c7b-af3a-7f6dffbe6cce" />
+<img width="758" height="729" alt="image" src="https://github.com/user-attachments/assets/bffa951d-7483-4d0c-a2d8-4a227d3bec8e" />
+
+[pdf telechargable](https://github.com/user-attachments/files/24154681/Puce_.pdf)
