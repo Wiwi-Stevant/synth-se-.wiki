@@ -27,8 +27,8 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 # Signeaux II : 
 
 # Dev II
-les trucs pour stoqué des [données de base](https://github.com/Wiwi-Stevant/synth-se-/wiki/list---tuple---set---dict)
-[les class](https://github.com/Wiwi-Stevant/synth-se-/wiki/les-class)
+* les trucs pour stoqué des [données de base](https://github.com/Wiwi-Stevant/synth-se-/wiki/list---tuple---set---dict)
+* [les class](https://github.com/Wiwi-Stevant/synth-se-/wiki/les-class)
 
 # Réseaux II : 
 
