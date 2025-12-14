@@ -24,9 +24,9 @@ persistante, sans indiquer sa localisation (ex: *ISBN* d'un livre).
 `ftp`, `mailto`, `tel`). Terminé par `:`.
 2. **Champ d'autorité (non obligatoire)**: Identifie la partie responsable. Commence
 par `//`, contient:
-  - Identifiant utilisateur (facultatif, suivi de `@`).
-  - Hôte (nom DNS, adresse IPv4/IPv6, IPv6 entre crochets).
-  - Numéro de port (facultatif, précédé de `: `).
+    - Identifiant utilisateur (facultatif, suivi de `@`).
+    - Hôte (nom DNS, adresse IPv4/IPv6, IPv6 entre crochets).
+    - Numéro de port (facultatif, précédé de `: `).
 3. **Chemin d'accès (obligatoire)**: Similaire aux systèmes de fichiers UNIX, mais
 ne reflète pas nécessairement une hiérarchie physique sur le serveur.
 4. **Composant "query" (optionnel)**: Débutant par `?`, contient des informations
@@ -65,37 +65,37 @@ client).
 ##### Requêtes HTTP
 Contiennent trois éléments:
 1. **Première ligne**:
-  - *Méthode*: Type de requête (GET, POST, PUT, DELETE, HEAD, etc.).
-  - *URI*: Du document demandé.
-  - *Version d'HTTP*: Utilisée par le client.
+    - *Méthode*: Type de requête (GET, POST, PUT, DELETE, HEAD, etc.).
+    - *URI*: Du document demandé.
+    - *Version d'HTTP*: Utilisée par le client.
 2. **En-tête**: Paramètres optionnels (obligatoire `Host` depuis HTTP/1.1). Terminé
 par une ligne vide.
-  - *Host*: Nom DNS du serveur.
-  - *If-modified-since*: Demande la ressource si modifiée.
-  - *Referrer*: URI du document source du lien.
-  - Champs MIME: `Content-Length`, `Content-Type` (ex: `text/html`), `Content-
+    - *Host*: Nom DNS du serveur.
+    - *If-modified-since*: Demande la ressource si modifiée.
+    - *Referrer*: URI du document source du lien.
+    - Champs MIME: `Content-Length`, `Content-Type` (ex: `text/html`), `Content-
 Encoding` (ex: `x-gzip`).
 3. **Document MIME facultatif**: Corps de la requête.
 ##### Réponses HTTP
 Contiennent trois parties:
 1. **Ligne de statut**:
-  - *Version d'HTTP*: Utilisée par le serveur.
-  - *Code de statut*: Numéro à trois chiffres (ex: `200 OK`).
-  - *Explication textuelle* (optionnelle).
+    - *Version d'HTTP*: Utilisée par le serveur.
+    - *Code de statut*: Numéro à trois chiffres (ex: `200 OK`).
+    - *Explication textuelle* (optionnelle).
 2. **En-tête**: Similaire à la requête, terminé par une ligne vide.
-  - *Date*: Timestamp de la réponse.
-  - *Server*: Logiciel serveur.
-  - *Last-Modified*: Date de dernière modification.
-  - Champs MIME: `Content-Encoding`, `Content-Length`, `Content-Type`.
+    - *Date*: Timestamp de la réponse.
+    - *Server*: Logiciel serveur.
+    - *Last-Modified*: Date de dernière modification.
+    - Champs MIME: `Content-Encoding`, `Content-Length`, `Content-Type`.
 3. **Document MIME (le cas échéant)**: Ressource demandée.
 **Codes de statut HTTP (premier chiffre)**:
-  - **1xx**: Informatif.
-  - **2xx**: Succès (ex: *200 OK*, *201 Created*).
-  - **3xx**: Redirection (ex: *301 Moved Permanently*).
-  - **4xx**: Erreur côté client (ex: *400 Bad Request*, *401 Unauthorized*, *404 Not
+    - **1xx**: Informatif.
+    - **2xx**: Succès (ex: *200 OK*, *201 Created*).
+    - **3xx**: Redirection (ex: *301 Moved Permanently*).
+    - **4xx**: Erreur côté client (ex: *400 Bad Request*, *401 Unauthorized*, *404 Not
 Found*).
-  - **5xx**: Erreur côté serveur (ex: *500 Internal Server Error*).
-  - *Note*: *418 I'm a teapot* est un code non standard, hérité de *RFC2324*.
+    - **5xx**: Erreur côté serveur (ex: *500 Internal Server Error*).
+    - *Note*: *418 I'm a teapot* est un code non standard, hérité de *RFC2324*.
 #### Analyse d'un échange HTTP (Exemple *neverssl.com*)
 - **Client**: `192.168.1.8` (port `49707`).
 - **Serveur**: `34.223.124.45` (port `80`).
@@ -118,94 +118,94 @@ URI.
 Encoding`, `Content-Length`, `Content-Type`.
 #### Évolution d'HTTP
 - **Version 0.9 (1989)**:
-- Méthode unique: `GET`.
-- Pas de champs d'en-tête.
-- Réponse uniquement en HTML.
+  - Méthode unique: `GET`.
+  - Pas de champs d'en-tête.
+  - Réponse uniquement en HTML.
 - **Version 1.0 (RFC 1945, 1996)**:
-- Ajout de méthodes, ligne de statut, champs d'en-tête.
-- Supporte d'autres formats que HTML.
-- Manque de standardisation, problèmes d'interopérabilité.
+  - Ajout de méthodes, ligne de statut, champs d'en-tête.
+  - Supporte d'autres formats que HTML.
+  - Manque de standardisation, problèmes d'interopérabilité.
 - **Version 1.1 (1997)**:
-- **Connexions persistantes**: Réutilisation des connexions TCP pour plusieurs
+  - **Connexions persistantes**: Réutilisation des connexions TCP pour plusieurs
 requêtes.
-- **Négociation de contenu**: Langage, encodage, type.
-- **Virtual Hosting**: Champ `Host` obligatoire pour héberger plusieurs sites sur
+  - **Négociation de contenu**: Langage, encodage, type.
+  - **Virtual Hosting**: Champ `Host` obligatoire pour héberger plusieurs sites sur
 un même serveur.
-- **Pipelining**: Envoi de requêtes multiples sans attendre la réponse. Peu utilisé en
+  - **Pipelining**: Envoi de requêtes multiples sans attendre la réponse. Peu utilisé en
 pratique à cause du "Head of line blocking" (réponses dans l'ordre des requêtes).
 ##### Évolutions d'usage (après HTTP/1.1)
 - **HTTPS**:
-- Utilisation du chiffrement (SSL, puis *TLS*) sous HTTP depuis 1994 (Netscape
+  - Utilisation du chiffrement (SSL, puis *TLS*) sous HTTP depuis 1994 (Netscape
 Navigator).
-- Indispensable pour la sécurité des échanges web.
+  - Indispensable pour la sécurité des échanges web.
 - **WebDAV (Web-based Distributed Authoring and Versioning)**:
-- Extension d'HTTP (1997) pour l'édition de documents à distance.
-- Fonctionnalités: édition simultanée (verrous), gestion des droits d'accès, gestion
+  - Extension d'HTTP (1997) pour l'édition de documents à distance.
+  - Fonctionnalités: édition simultanée (verrous), gestion des droits d'accès, gestion
 des versions.
-- Méthodes HTTP ajoutées: `COPY`, `LOCK`, `MOVE`.
-- Extensions: *CalDAV* (calendrier), *CardDAV* (contacts), *GroupDAV* (groupes).
+  - Méthodes HTTP ajoutées: `COPY`, `LOCK`, `MOVE`.
+  - Extensions: *CalDAV* (calendrier), *CardDAV* (contacts), *GroupDAV* (groupes).
 - **API REST (Representational State Transfer)**:
-- Modèle d'architecture web pour exposer des ressources via des URI.
-- Utilise les verbes HTTP classiques (`GET`, `PUT`, `POST`, `DELETE`) pour les
+  - Modèle d'architecture web pour exposer des ressources via des URI.
+  - Utilise les verbes HTTP classiques (`GET`, `PUT`, `POST`, `DELETE`) pour les
 actions.
-- Nécessite un code applicatif spécifique.
-- Transmet les informations souvent en *JSON*. Omniprésentes sur le Web.
+  - Nécessite un code applicatif spécifique.
+  - Transmet les informations souvent en *JSON*. Omniprésentes sur le Web.
 - **HTTP/2 (2015)**:
-- Basé sur le protocole expérimental *SPDY* de Google.
-- Objectif: Améliorer les performances dues à la complexité croissante des pages
+  - Basé sur le protocole expérimental *SPDY* de Google.
+  - Objectif: Améliorer les performances dues à la complexité croissante des pages
 web.
-- **Spécificités**:
-- **Encodage binaire**: Moins verbeux que le format textuel.
-- **Multiplexage des requêtes**: Plusieurs requêtes/réponses en parallèle sur
+  - **Spécificités**:
+    - **Encodage binaire**: Moins verbeux que le format textuel.
+    - **Multiplexage des requêtes**: Plusieurs requêtes/réponses en parallèle sur
 une même connexion TCP, sans contrainte d'ordonnancement (résout le "Head of line
 blocking" de HTTP/1.1 pipelining).
-- **Compression des en-têtes**.
-- **SERVER PUSH (fonctionnalité dépréciée)**: Serveur envoie des ressources
+    - **Compression des en-têtes**.
+    - **SERVER PUSH (fonctionnalité dépréciée)**: Serveur envoie des ressources
 avant la demande du client. Peu utilisé, retiré de Chrome en 2022.
-- **Adoption**: Rapide, car rétrocompatible avec HTTP/1.1 si non supporté.
+  - **Adoption**: Rapide, car rétrocompatible avec HTTP/1.1 si non supporté.
 - **QUIC et HTTP/3**:
-- **Problème**: Performances plafonnent en HTTP/2 à cause de TCP (blocage lors
+  - **Problème**: Performances plafonnent en HTTP/2 à cause de TCP (blocage lors
 de pertes de paquets).
-- **QUIC**: Protocole de Google, implémenté sur *UDP*, offrant fiabilité avec de
+  - **QUIC**: Protocole de Google, implémenté sur *UDP*, offrant fiabilité avec de
 meilleures performances que TCP.
-- Évite le handshake TCP.
-- Évite le blocage lors des retransmissions.
-- **HTTP/3 (2018)**: Version d'HTTP basée sur QUIC.
-- Utilisation sur *UDP* et *QUIC* pour performances accrues.
-- *TLS* intégré à QUIC, réduisant le temps d'établissement de connexion.
-- Maintien de la connexion et transfert même en cas de changement de réseau.
-- **Pile protocolaire**:
-- *HTTP/1.1*: HTTP -> TLS -> TCP -> IP
-- *HTTP/2*: HTTP -> TLS -> TCP -> IP
-- *HTTP/3*: HTTP -> QUIC (intégrant TLS) -> UDP -> IP
+    - Évite le handshake TCP.
+    - Évite le blocage lors des retransmissions.
+  - **HTTP/3 (2018)**: Version d'HTTP basée sur QUIC.
+    - Utilisation sur *UDP* et *QUIC* pour performances accrues.
+    - *TLS* intégré à QUIC, réduisant le temps d'établissement de connexion.
+    - Maintien de la connexion et transfert même en cas de changement de réseau.
+  - **Pile protocolaire**:
+    - *HTTP/1.1*: HTTP -> TLS -> TCP -> IP
+    - *HTTP/2*: HTTP -> TLS -> TCP -> IP
+    - *HTTP/3*: HTTP -> QUIC (intégrant TLS) -> UDP -> IP
 ### Les serveurs Web
 - **Rôle**: Stocker des documents, recevoir/analyser des requêtes HTTP, générer/
 récupérer des documents, envoyer des réponses.
 - **Logiciels serveurs populaires**: Apache (historique), Microsoft IIS, nginx.
 - **Fonctionnalités supplémentaires des serveurs modernes**:
-- **Applications dynamiques**:
-- Génèrent du contenu à la volée en fonction du contexte de la requête (ex:
+  - **Applications dynamiques**:
+    - Génèrent du contenu à la volée en fonction du contexte de la requête (ex:
 Node.js, interaction avec bases de données).
-- Contraste avec le web "statique" original.
-- **Chiffrement (HTTPS)**:
-- Authentification via certificats.
-- Chiffrement des communications HTTP (TLS).
-- **Compression**:
-- Réduit la taille des données (ex: gzip).
-- Client indique les algorithmes supportés (`Accept-Encoding`).
-- **Authentification**:
-- Contrôle d'accès aux ressources.
-- Souvent via *cookies*: serveur envoie `Set-Cookie`, client le renvoie avec
+    - Contraste avec le web "statique" original.
+  - **Chiffrement (HTTPS)**:
+    - Authentification via certificats.
+    - Chiffrement des communications HTTP (TLS).
+  - **Compression**:
+    - Réduit la taille des données (ex: gzip).
+    - Client indique les algorithmes supportés (`Accept-Encoding`).
+  - **Authentification**:
+    - Contrôle d'accès aux ressources.
+    - Souvent via *cookies*: serveur envoie `Set-Cookie`, client le renvoie avec
 chaque requête (`Cookie`).
-- Complexité d'une implémentation sécurisée.
-- **Virtual Hosting**:
-- Héberger plusieurs sites sur un même serveur.
-- Types:
-- **Par IP**: Chaque site a une IP dédiée. Inconvénient: consomme des
+    - Complexité d'une implémentation sécurisée.
+  - **Virtual Hosting**:
+    - Héberger plusieurs sites sur un même serveur.
+    - Types:
+      - **Par IP**: Chaque site a une IP dédiée. Inconvénient: consomme des
 adresses IP.
-- **Par port**: Chaque site a un port TCP dédié. Inconvénient: URI non
+      - **Par port**: Chaque site a un port TCP dédié. Inconvénient: URI non
 standard (ex: `site.com:8080`).
-- **Par nom**: Le plus souple. Les sites ont des noms d'hôtes différents
+      - **Par nom**: Le plus souple. Les sites ont des noms d'hôtes différents
 pointant vers la même IP. Le serveur utilise le champ `Host` de la requête HTTP
 (obligatoire depuis HTTP/1.1) pour identifier le site.
 ##### Configuration du Virtual Hosting sur Apache
@@ -213,22 +213,23 @@ pointant vers la même IP. Le serveur utilise le champ `Host` de la requête HTT
 ```apache
 Listen 80
 <VirtualHost *:80>
-DocumentRoot "/www/example1"
-ServerName www.example1.com
-# Autres directives ici
+   DocumentRoot "/www/example1"
+   ServerName www.example1.com
+   # Autres directives ici
 </VirtualHost>
+
 <VirtualHost *:80>
-DocumentRoot "/www/example2"
-ServerName www.example2.com
-# Autres directives ici
+   DocumentRoot "/www/example2"
+   ServerName www.example2.com
+   # Autres directives ici
 </VirtualHost>
 ```
 - **Directives clés**:
-- `Listen 80`: Apache écoute sur le port TCP 80.
-- `<VirtualHost *:80> ... </VirtualHost>`: Sections définissant un comportement
+  - `Listen 80`: Apache écoute sur le port TCP 80.
+  - `<VirtualHost *:80> ... </VirtualHost>`: Sections définissant un comportement
 spécifique pour un site.
-- `DocumentRoot`: Répertoire des fichiers du site.
-- `ServerName`: Nom d'hôte du Virtual Host (doit correspondre au champ `Host` de
+  - `DocumentRoot`: Répertoire des fichiers du site.
+  - `ServerName`: Nom d'hôte du Virtual Host (doit correspondre au champ `Host` de
 la requête).
 - **Prérequis**: Les noms d'hôtes (`www.example1.com`, `www.example2.com`)
 doivent pointer vers l'adresse IP du serveur via des enregistrements DNS (Type `A`).
