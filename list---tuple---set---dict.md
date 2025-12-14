@@ -1,7 +1,7 @@
 # list (liste) :
 Python : liste ordonnée, modifiable, accepte doublons.
 JS équivalent : Array.
-```
+```py
 py_list = [1, 2, 2, "a"]
 let js_array = [1, 2, 2, "a"];
 ```
@@ -11,7 +11,7 @@ let js_array = [1, 2, 2, "a"];
 Python : comme une liste, mais immuable (on ne peut pas modifier les éléments).
 JS équivalent : pas d’équivalent direct → le plus proche est un Array gelé avec
 Object.freeze, ou bien utiliser un tableau constant.
-```
+```py
 py_tuple = (1, 2, 3)
 const js_tuple_like = Object.freeze([1, 2, 3]);
 ```
@@ -20,7 +20,7 @@ const js_tuple_like = Object.freeze([1, 2, 3]);
 # set (ensemble) : 
 Python : collection non ordonnée, sans doublons.
 JS équivalent : Set.
-```
+```py
 py_set = {1, 2, 3, 3}
 # → {1, 2, 3}
 let js_set = new Set([1, 2, 3, 3]);
@@ -31,7 +31,7 @@ let js_set = new Set([1, 2, 3, 3]);
 # dict (dictionnaire) :
 Python : structure clé → valeur, modifiable.
 JS équivalent : Object ou Map.
-```
+```py
 py_dict = {"nom": "Alice", "age": 25}
 let js_obj = { nom: "Alice", age: 25 };
 let js_map = new Map([["nom", "Alice"], ["age", 25]]);
