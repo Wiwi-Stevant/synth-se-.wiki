@@ -6,55 +6,49 @@ et la distribution d'autres paramètres de configuration réseau aux postes clie
 permettre à un client sans adresse *IP* de communiquer avec un serveur *DHCP*. Le
 protocole supporte diverses architectures, y compris l'utilisation de relais *DHCP* et de
 multiples serveurs pour des réseaux complexes.
+
+
 ## 3.1. Le service DHCP
 ### Rôle du service
 * **Référence:** *RFC2131*
-* **Problématique traitée:** L'adressage *IP* lors de la mise en place d'un réseau
-d'entreprise.
+* **Problématique traitée:** L'adressage *IP* lors de la mise en place d'un réseau d'entreprise.
 * **Configuration *IP* statique:**
   * Préférée pour les serveurs.
- * Raisons: stabilité, adresse constante, indépendance d'autres services.
+  * Raisons: stabilité, adresse constante, indépendance d'autres services.
 * **Configuration *IP* dynamique:**
-* Préférée pour les utilisateurs.
-* Évite la configuration manuelle pour chaque nouvelle machine.
-* La machine utilisateur demande une adresse *IP* à un serveur dédié.
+  * Préférée pour les utilisateurs.
+  * Évite la configuration manuelle pour chaque nouvelle machine.
+  * La machine utilisateur demande une adresse *IP* à un serveur dédié.
 * **Protocole utilisé:** *DHCP* (Dynamic Host Configuration Protocol).
-* Successeur de *BOOTP*.
-* Hérite des numéros de ports *UDP 67* et *68*.
+  * Successeur de *BOOTP*.
+  * Hérite des numéros de ports *UDP 67* et *68*.
 * **Informations distribuées par *DHCP*:**
-* Adresse *IP*.
-* Adresse du masque de sous-réseau (*subnet mask*).
-* Adresse *IP* de la passerelle (*gateway*) pour sortir du sous-réseau.
-* Adresse du résolveur *DNS*.
-* Etc.
+  * Adresse *IP*.
+  * Adresse du masque de sous-réseau (*subnet mask*).
+  * Adresse *IP* de la passerelle (*gateway*) pour sortir du sous-réseau.
+  * Adresse du résolveur *DNS*.
+  * Etc.
 ### Paramètres pour la couche transport
 * **Protocole de transport utilisé:** *UDP*.
 * **Raisons de l'utilisation d'*UDP*:**
-* Supporte les envois en broadcast (non possible avec *TCP*).
-* Nécessite des échanges rapides de messages courts (l'établissement de connexion
-*TCP* prend du temps).
-* Intervient sur un réseau privé avec peu de pertes attendues.
+  * Supporte les envois en broadcast (non possible avec *TCP*).
+  * Nécessite des échanges rapides de messages courts (l'établissement de connexion *TCP* prend du temps).
+  * Intervient sur un réseau privé avec peu de pertes attendues.
 * **Numéros de ports *UDP*:**
-* **Port 67:** Réservé au serveur *DHCP*.
-* **Port 68:** Réservé au client *DHCP*.
-* Le client doit être joignable sur un port bien connu en raison des transmissions
-*IP* broadcast.
+  * **Port 67:** Réservé au serveur *DHCP*.
+  * **Port 68:** Réservé au client *DHCP*.
+  * Le client doit être joignable sur un port bien connu en raison des transmissions *IP* broadcast.
 ### Format des messages DHCP
 * Utilise le format de message du protocole *BOOTP*.
-* **Champ clé:** "DHCP Message Type" (dans les options) pour indiquer le type de
-message (*Discover*, *Offer*, etc.).
+* **Champ clé:** "DHCP Message Type" (dans les options) pour indiquer le type de message (*Discover*, *Offer*, etc.).
 * **Informations à observer dans les messages *BOOTP/DHCP*:**
-* **Flags Bootp - "Broadcast":** Indique si le client peut recevoir des messages
-unicast avant de recevoir formellement son adresse *IP*.
-* **"Your IP Address":** L'adresse *IP* proposée par le serveur au client.
-* **Option "53":** "DHCP Message Type" (*Discover*, *Offer*, *Request*, *Ack*,
-etc.).
-* **Options de durée de prêt d'adresse:** Ex: *IP Address Lease Time*.
-* **Option "55":** "Parameter Request List" - permet au client de demander des
-informations supplémentaires.
-* **Autres options:** Masque de sous-réseau, *IP* du résolveur *DNS*, etc.
-* **Exemple (Wireshark):** Message *DHCPREQUEST* (Option "53"), avec flag
-"broadcast" à zéro.
+  * **Flags Bootp - "Broadcast":** Indique si le client peut recevoir des messages unicast avant de recevoir formellement son adresse *IP*.
+  * **"Your IP Address":** L'adresse *IP* proposée par le serveur au client.
+  * **Option "53":** "DHCP Message Type" (*Discover*, *Offer*, *Request*, *Ack*, etc.).
+  * **Options de durée de prêt d'adresse:** Ex: *IP Address Lease Time*.
+  * **Option "55":** "Parameter Request List" - permet au client de demander desinformations supplémentaires.
+  * **Autres options:** Masque de sous-réseau, *IP* du résolveur *DNS*, etc.
+* **Exemple (Wireshark):** Message *DHCPREQUEST* (Option "53"), avec flag "broadcast" à zéro.
 ### Etapes d’un échange DHCP
 * **Contexte:** Un poste nouvellement arrivé sur le réseau ne connaît rien de
 l'adressage *IP* ni de la localisation du serveur *DHCP*. Il utilise le broadcast.
