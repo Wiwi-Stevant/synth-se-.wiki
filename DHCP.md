@@ -8,8 +8,8 @@ protocole supporte diverses architectures, y compris l'utilisation de relais *DH
 multiples serveurs pour des réseaux complexes.
 
 
-## 3.1. Le service DHCP
-### Rôle du service
+# 3.1. Le service DHCP
+## Rôle du service
 * **Référence:** *RFC2131*
 * **Problématique traitée:** L'adressage *IP* lors de la mise en place d'un réseau d'entreprise.
 * **Configuration *IP* statique:**
@@ -28,7 +28,7 @@ multiples serveurs pour des réseaux complexes.
   * Adresse *IP* de la passerelle (*gateway*) pour sortir du sous-réseau.
   * Adresse du résolveur *DNS*.
   * Etc.
-### Paramètres pour la couche transport
+## Paramètres pour la couche transport
 * **Protocole de transport utilisé:** *UDP*.
 * **Raisons de l'utilisation d'*UDP*:**
   * Supporte les envois en broadcast (non possible avec *TCP*).
@@ -38,7 +38,7 @@ multiples serveurs pour des réseaux complexes.
   * **Port 67:** Réservé au serveur *DHCP*.
   * **Port 68:** Réservé au client *DHCP*.
   * Le client doit être joignable sur un port bien connu en raison des transmissions *IP* broadcast.
-### Format des messages DHCP
+## Format des messages DHCP
 * Utilise le format de message du protocole *BOOTP*.
 * **Champ clé:** "DHCP Message Type" (dans les options) pour indiquer le type de message (*Discover*, *Offer*, etc.).
 * **Informations à observer dans les messages *BOOTP/DHCP*:**
@@ -49,29 +49,29 @@ multiples serveurs pour des réseaux complexes.
   * **Option "55":** "Parameter Request List" - permet au client de demander desinformations supplémentaires.
   * **Autres options:** Masque de sous-réseau, *IP* du résolveur *DNS*, etc.
 * **Exemple (Wireshark):** Message *DHCPREQUEST* (Option "53"), avec flag "broadcast" à zéro.
-### Etapes d’un échange DHCP
+## Etapes d’un échange DHCP
 * **Contexte:** Un poste nouvellement arrivé sur le réseau ne connaît rien de
 l'adressage *IP* ni de la localisation du serveur *DHCP*. Il utilise le broadcast.
 * **Les quatre messages principaux (*DORA*):**
-1. **DHCPDISCOVER:**
+### 1. **DHCPDISCOVER:**
     * **Émetteur:** Poste client.
     * **IP source:** `0.0.0.0` (car pas encore d'adresse).
     * **IP destination:** `255.255.255.255` (broadcast) pour contacter un ou
 plusieurs serveurs *DHCP*.
     * **Contenu:** Éventuellement, liste des paramètres souhaités (masque,
 gateway, *DNS*,…).
-2. **DHCPOFFER:**
+### 2. **DHCPOFFER:**
     * **Émetteur:** Un ou plusieurs serveurs *DHCP* (répondant à la requête
 *DISCOVER*).
     * **Contenu:** Propose une adresse *IP*.
-3. **DHCPREQUEST:**
+### 3. **DHCPREQUEST:**
     * **Émetteur:** Poste client (après avoir choisi une adresse *IP* parmi les
 offres).
     * **Destination:** En broadcast (à tous les serveurs *DHCP*).
     * **But:**
       * Le serveur ayant proposé l'adresse peut confirmer la réservation.
       * Les autres serveurs savent que leur offre a été déclinée.
-4. **DHCPACK:**
+### 4. **DHCPACK:**
     * **Émetteur:** Serveur *DHCP* (confirmant l'allocation).
     * **Résultat:** Le client peut utiliser l'adresse *IP* allouée.
   * **Importance du broadcast:**
@@ -80,7 +80,7 @@ offres).
 adresse.
 
 
-* **Tableau récapitulatif (Messages de broadcast par défaut):**
+### **Tableau récapitulatif (Messages de broadcast par défaut):**
 
 
 | Type de message | Émetteur | MAC source | IP source | IP destination |
@@ -107,7 +107,7 @@ unicast avant la finalisation de l'échange *DHCP*.
 | DHCP Ack | Serveur DHCP | MAC serveur | IP serveur| IP client |
 
 
-### Architecture DHCP
+## Architecture DHCP
 * **Architecture de base (Schéma A - petit réseau):**
   * Échanges client-serveur sur un même réseau *IP*.
   * Un unique serveur *DHCP* peut gérer tous les postes utilisateurs.
