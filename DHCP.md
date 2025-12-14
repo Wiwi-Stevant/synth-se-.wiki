@@ -107,17 +107,17 @@ unicast avant la finalisation de l'échange *DHCP*.
 
 ### Architecture DHCP
 * **Architecture de base (Schéma A - petit réseau):**
-* Échanges client-serveur sur un même réseau *IP*.
-* Un unique serveur *DHCP* peut gérer tous les postes utilisateurs.
+  * Échanges client-serveur sur un même réseau *IP*.
+  * Un unique serveur *DHCP* peut gérer tous les postes utilisateurs.
 * **Réseaux complexes avec plusieurs segments/subnets (Schéma B):**
-* Un serveur *DHCP* doit gérer l'attribution d'*IPs* pour plusieurs sous-réseaux.
-* **Relais DHCP (DHCP Relay):**
-* Généralement des routeurs.
-* Identifient les requêtes *DHCP DISCOVER* broadcastées.
-* Relayent ces requêtes (et les messages subséquents) en unicast au serveur
+  * Un serveur *DHCP* doit gérer l'attribution d'*IPs* pour plusieurs sous-réseaux.
+  * **Relais DHCP (DHCP Relay):**
+    * Généralement des routeurs.
+    * Identifient les requêtes *DHCP DISCOVER* broadcastées.
+    * Relayent ces requêtes (et les messages subséquents) en unicast au serveur
 *DHCP*.
 * **Redondance ou équilibrage de charge (Schéma C):**
-* Utilisation de plusieurs serveurs *DHCP*.
-* Le protocole est conçu pour que le client puisse recevoir plusieurs propositions
+  * Utilisation de plusieurs serveurs *DHCP*.
+  * Le protocole est conçu pour que le client puisse recevoir plusieurs propositions
 (*DHCPOFFER*), en sélectionne une et décline les autres via *DHCPREQUEST* en
 broadcast.
