@@ -79,24 +79,32 @@ offres).
   * Permet aux serveurs de communiquer avec le client avant qu'il n'ait reçu son
 adresse.
 * **Tableau récapitulatif (Messages de broadcast par défaut):**
+
+
 | Type de message | Émetteur | MAC source | IP source | IP destination |
 | : --------------|: ------ :| : ------- :|: ------- :|-------------- :|
 | DHCP Discover | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
 | DHCP Offer | Serveur DHCP | MAC serveur | IP serveur| 255.255.255.255|
 | DHCP Request | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
 | DHCP Ack | Serveur DHCP | MAC serveur | IP serveur| 255.255.255.255|
+
+
 * **Optimisation (réception unicast supportée par le client):**
 * Certaines implémentations *TCP/IP* supportent la réception de messages *IP*
 unicast avant la finalisation de l'échange *DHCP*.
 * Permet de limiter les broadcasts *DHCP*.
 * **Signalisation:** Le client met le flag *bootp/dhcp* "broadcast" à zéro.
 * **Tableau récapitulatif (Messages unicast possibles si flag broadcast à 0):**
+
+
 | Type de message | Émetteur | MAC source | IP source | IP destination |
 |-----------------|--------------|-------------|-----------|----------------|
 | DHCP Discover | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
 | DHCP Offer | Serveur DHCP | MAC serveur | IP serveur| IP client |
 | DHCP Request | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
 | DHCP Ack | Serveur DHCP | MAC serveur | IP serveur| IP client |
+
+
 ### Architecture DHCP
 * **Architecture de base (Schéma A - petit réseau):**
 * Échanges client-serveur sur un même réseau *IP*.
