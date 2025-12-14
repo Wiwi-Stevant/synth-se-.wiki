@@ -8,10 +8,10 @@ connexion entre deux entités communicantes.
 délimitation, permettant une taille variable de paquets et une réception asynchrone.
 * **Fiable** : Garantit la reconstitution exacte du flux d'octets, sans erreur, perte ou
 mélange.
-### L'en-tête TCP
+## L'en-tête TCP
 L'en-tête TCP est plus complexe et plus grand que celui d'UDP pour prendre en charge
 ses services.
-#### Structure de l'en-tête TCP
+### Structure de l'en-tête TCP
 ```
 0 1 2 3
 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -33,7 +33,7 @@ ses services.
 | data |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-#### Champs de l'en-tête TCP
+### Champs de l'en-tête TCP
 * **Champs communs avec UDP** :
   * **Numéros de port source et destination** (16 bits chacun).
   * **Checksum TCP** (16 bits).
@@ -68,7 +68,7 @@ destinataire et les options TCP sont négociées.
 clôturée.
   * En cas de problème, un segment avec le flag **RST** activé peut être envoyé
 pour une fin abrupte et unilatérale, sans garantie de transmission complète des données.
-#### Ouverture de connexion TCP : "Three-Way Handshake"
+### Ouverture de connexion TCP : "Three-Way Handshake"
 1. **Hôte A** envoie un segment **SYN** avec le premier numéro de séquence
 (ISN_A).
 2. **Hôte B** répond avec un segment **SYN-ACK** :
@@ -80,7 +80,7 @@ ISN_B + 1).
 * Un segment SYN *consomme un octet* de données (incrémente le numéro de
 séquence suivant).
 * Un segment ACK *ne consomme pas* de numéro de séquence.
-#### Transmission de données TCP
+### Transmission de données TCP
 * Après l'établissement, les données sont échangées bidirectionnellement.
 * Chaque segment peut contenir des données et/ou des accusés de réception (ACK).
 * **Numéros de séquence et d'accusé de réception** :
@@ -89,11 +89,11 @@ séquence suivant).
 (ex: si ABC (3 octets) est reçu avec Séquence 124, l'ACK sera 124 + 3 = 127).
 * **Piggybacking** : Mécanisme permettant de combiner des données et des accusés
 de réception dans un même segment TCP.
-#### Détection des pertes de segments
+### Détection des pertes de segments
 * L'émetteur utilise un **timer de retransmission**.
 * Si le timer expire avant la réception d'un ACK pour un segment envoyé, l'émetteur
 considère le segment comme perdu et le retransmet.
-#### Mécanismes de retransmission
+### Mécanismes de retransmission
 * **Go-Back-N** :
   * Le récepteur jette les segments hors séquence (i.e., ceux qui ne correspondent pas
 au numéro de séquence attendu).
@@ -109,7 +109,7 @@ réception proche du Selective Repeat.
 * **Fast Retransmit** : Si l'émetteur reçoit trois ACK dupliqués pour le même
 segment, il retransmet immédiatement le segment concerné sans attendre l'expiration du
 timer, car cela indique une perte.
-#### Fermeture de connexion TCP
+### Fermeture de connexion TCP
 * **Fermeture Gracieuse** : La connexion est bidirectionnelle. Chaque direction envoie
 un **FIN** lorsqu'elle a terminé sa transmission, puis attend un **ACK** de
 confirmation. La communication est entièrement terminée après les deux échanges FIN/
@@ -126,7 +126,7 @@ instables.
 * **FTP** (transfert de fichiers)
 * **SSH** (accès distant)
 * Certaines applications multimédia non interactives (streaming avec bufferisation).
-### Les options TCP
+## Les options TCP
 Avec le temps, TCP a évolué, et de nouveaux mécanismes additionnels sont ajoutés via
 des options pour assurer la rétro-compatibilité. Les options sont intégrées dans une
 partie additionnelle et optionnelle de l'en-tête.
@@ -142,8 +142,8 @@ bits et peut être complété par du *padding* (bits à zéro).
 * **Négociation** : Les options sont négociées lors de l'ouverture de connexion
 (segments SYN et SYN+ACK). Une option est adoptée si les deux interlocuteurs la
 supportent.
-#### Exemples d'options
-##### Options obligatoires
+### Exemples d'options
+#### Options obligatoires
 Toutes les implémentations TCP doivent supporter :
 1. **End of Option List (Kind=0)** : Option courte. Indique la fin des options, utilisée si
 les options ne sont pas alignées sur 32 bits et sont suivies de padding.
@@ -151,7 +151,7 @@ les options ne sont pas alignées sur 32 bits et sont suivies de padding.
 sur des mots de 4 octets ("padding interne").
 3. **Maximum Segment Size (MSS) (Kind=2, Length=4)** : Option longue. Précise la
 taille maximum de segment (2 octets de données) supportée par l'émetteur.
-##### Quelques options facultatives
+#### Quelques options facultatives
 1. **Window Scale (RFC7323) (Kind=3, Length=3)** :
   * Augmente la taille possible du champ Window au-delà des 16 bits.
   * L'octet de données est l'exposant en base 2 du facteur multiplicatif à appliquer à la
@@ -173,7 +173,7 @@ de l'ACK cumulatif).
 4 octets pour le début et 4 octets pour la fin de la plage de numéros de séquence).
   * Doit être négociée via l'option **SACK-PERMITTED** lors de l'ouverture de
 connexion.
-#### Exemple de trace avec un segment avec plusieurs options
+### Exemple de trace avec un segment avec plusieurs options
 Un segment **SYN-ACK** capturé avec Wireshark (filtre `tcp.options.timestamp &&
 tcp.options.wscale && tcp.options.mss`) illustre plusieurs options :
 * `Source Port = 993`, `Destination Port = 64937`
