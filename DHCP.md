@@ -80,7 +80,7 @@ offres).
 adresse.
 * **Tableau récapitulatif (Messages de broadcast par défaut):**
 | Type de message | Émetteur | MAC source | IP source | IP destination |
-|-----------------|--------------|-------------|-----------|----------------|
+| : --------------|: ---------- :| : -------- :|: ------- :|-------------- :|
 | DHCP Discover | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
 | DHCP Offer | Serveur DHCP | MAC serveur | IP serveur| 255.255.255.255|
 | DHCP Request | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
