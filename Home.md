@@ -13,5 +13,5 @@ lien vers le [notebookLM TCP et UDP](url)
 
 ### NoteBookLM : 
 * [DHCP et DNS](https://notebooklm.google.com/notebook/3d653f8b-bd2e-4d1d-b737-20fa22ea5718)
-* [Web](url)
+* [Web](https://notebooklm.google.com/notebook/e0a941a2-c182-47cf-8db9-51e9c3b02b2a)
 * [Mail](url)
