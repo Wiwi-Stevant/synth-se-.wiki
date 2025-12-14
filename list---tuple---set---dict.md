@@ -40,7 +40,7 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 
 | Python | JS | Ordonné | Modifiable | Doublons | Usage principal |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| list | arrey | V | V | V | V |
-| tuple| ... | V | V | V | V |
-| set | set | V | V | V | V |
-| dict | object | V | V | V | V |
+| list | arrey | V | V | V | Séquence générique |
+| tuple| ... | V | X | V | Séquence figée |
+| set | set | X | V | X | Éliminer doublons |
+| dict | object | V | V | Clés uniques | Associer clé → valeur|
