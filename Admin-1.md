@@ -1,0 +1,6 @@
+* [TCP](https://github.com/Wiwi-Stevant/synth-se-/wiki/TCP)
+* [UDP](https://github.com/Wiwi-Stevant/synth-se-/wiki/UDP) 
+* [DHCP](https://github.com/Wiwi-Stevant/synth-se-/wiki/DHCP)
+* [DNS](https://github.com/Wiwi-Stevant/synth-se-/wiki/DNS)
+* [Web](https://github.com/Wiwi-Stevant/synth-se-/wiki/Web)
+* [Mail](https://github.com/Wiwi-Stevant/synth-se-/wiki/Mail)
