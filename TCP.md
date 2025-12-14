@@ -12,7 +12,7 @@ mélange.
 L'en-tête TCP est plus complexe et plus grand que celui d'UDP pour prendre en charge
 ses services.
 #### Structure de l'en-tête TCP
-
+```
 0 1 2 3
 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -32,7 +32,7 @@ ses services.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 | data |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
+```
 #### Champs de l'en-tête TCP
 * **Champs communs avec UDP** :
 * **Numéros de port source et destination** (16 bits chacun).
