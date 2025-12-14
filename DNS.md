@@ -228,6 +228,7 @@ $ORIGIN 0.168.192.in-addr.arpa. ; Nom de la zone
 3     IN     PTR     files.internal.example.com.
 4     IN     PTR     workstation.internal.example.com.
 ```
+
     * La variable `$ORIGIN` définit le nom de la zone.
     * Les noms DNS relatifs dans la zone inverse ne contiennent que le dernier octet de l'IP.
     * Le nom mappé à l'IP dans le RR PTR doit être un *FQDN complet*.
