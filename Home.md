@@ -17,7 +17,7 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 * [Mail](https://notebooklm.google.com/notebook/857f624d-ceba-4660-8730-2bff2e6768da)
 
 # Électronique Digital : 
-## Puce : 
+## Puce : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/Les-puces)
 
 ## Théorie : 
 ### Chap 1 -> 3 : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/elec-chap-1-a-3)
