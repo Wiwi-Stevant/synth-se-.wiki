@@ -6,3 +6,5 @@
 <img width="748" height="988" alt="image" src="https://github.com/user-attachments/assets/d775bf07-2305-4584-a505-a2ce3fa6cd38" />
 <img width="746" height="986" alt="image" src="https://github.com/user-attachments/assets/3ec1507a-a8e1-4734-99f2-c8566ece85ab" />
 <img width="750" height="576" alt="image" src="https://github.com/user-attachments/assets/7ae5f114-19b8-423d-b424-5ee0ac1419c2" />
+
+[telecharger le pdf](https://github.com/user-attachments/files/24154846/Elec_digit_chap_1-3.2.pdf)
