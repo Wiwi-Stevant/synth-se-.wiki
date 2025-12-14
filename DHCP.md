@@ -91,14 +91,6 @@ unicast avant la finalisation de l'échange *DHCP*.
 * Permet de limiter les broadcasts *DHCP*.
 * **Signalisation:** Le client met le flag *bootp/dhcp* "broadcast" à zéro.
 * **Tableau récapitulatif (Messages unicast possibles si flag broadcast à 0):**
-
-| Aligné à gauche  | Centré          | Aligné à droite |
-| :--------------- |:---------------:| -----:|
-| Aligné à gauche  |   ce texte        |  Aligné à droite |
-| Aligné à gauche  | est             |   Aligné à droite |
-| Aligné à gauche  | centré          |    Aligné à droite |
-
-
 | Type de message | Émetteur | MAC source | IP source | IP destination |
 |-----------------|--------------|-------------|-----------|----------------|
 | DHCP Discover | Poste client | MAC client | 0.0.0.0 | 255.255.255.255|
