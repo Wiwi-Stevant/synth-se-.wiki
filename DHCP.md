@@ -54,29 +54,29 @@ multiples serveurs pour des réseaux complexes.
 l'adressage *IP* ni de la localisation du serveur *DHCP*. Il utilise le broadcast.
 * **Les quatre messages principaux (*DORA*):**
 1. **DHCPDISCOVER:**
-* **Émetteur:** Poste client.
-* **IP source:** `0.0.0.0` (car pas encore d'adresse).
-* **IP destination:** `255.255.255.255` (broadcast) pour contacter un ou
+  * **Émetteur:** Poste client.
+  * **IP source:** `0.0.0.0` (car pas encore d'adresse).
+  * **IP destination:** `255.255.255.255` (broadcast) pour contacter un ou
 plusieurs serveurs *DHCP*.
-* **Contenu:** Éventuellement, liste des paramètres souhaités (masque,
+  * **Contenu:** Éventuellement, liste des paramètres souhaités (masque,
 gateway, *DNS*,…).
 2. **DHCPOFFER:**
-* **Émetteur:** Un ou plusieurs serveurs *DHCP* (répondant à la requête
+  * **Émetteur:** Un ou plusieurs serveurs *DHCP* (répondant à la requête
 *DISCOVER*).
-* **Contenu:** Propose une adresse *IP*.
+  * **Contenu:** Propose une adresse *IP*.
 3. **DHCPREQUEST:**
-* **Émetteur:** Poste client (après avoir choisi une adresse *IP* parmi les
+  * **Émetteur:** Poste client (après avoir choisi une adresse *IP* parmi les
 offres).
-* **Destination:** En broadcast (à tous les serveurs *DHCP*).
-* **But:**
-* Le serveur ayant proposé l'adresse peut confirmer la réservation.
-* Les autres serveurs savent que leur offre a été déclinée.
+  * **Destination:** En broadcast (à tous les serveurs *DHCP*).
+  * **But:**
+    * Le serveur ayant proposé l'adresse peut confirmer la réservation.
+    * Les autres serveurs savent que leur offre a été déclinée.
 4. **DHCPACK:**
-* **Émetteur:** Serveur *DHCP* (confirmant l'allocation).
-* **Résultat:** Le client peut utiliser l'adresse *IP* allouée.
+  * **Émetteur:** Serveur *DHCP* (confirmant l'allocation).
+  * **Résultat:** Le client peut utiliser l'adresse *IP* allouée.
 * **Importance du broadcast:**
-* Permet au client de communiquer avec tous les serveurs *DHCP*.
-* Permet aux serveurs de communiquer avec le client avant qu'il n'ait reçu son
+  * Permet au client de communiquer avec tous les serveurs *DHCP*.
+  * Permet aux serveurs de communiquer avec le client avant qu'il n'ait reçu son
 adresse.
 * **Tableau récapitulatif (Messages de broadcast par défaut):**
 | Type de message | Émetteur | MAC source | IP source | IP destination |
