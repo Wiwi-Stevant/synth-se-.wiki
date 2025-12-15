@@ -20,10 +20,8 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 ## Puce : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/Les-puces)
 
 ## Théorie : 
-chap 1 -> 3 : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/elec-chap-1-a-3)
-Eliott : [chap 1 -> 11](https://github.com/user-attachments/files/24163952/Electronique.digitale.docx)
-
-
+* chap 1 -> 3 : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/elec-chap-1-a-3)
+* Eliott : [chap 1 -> 11](https://github.com/user-attachments/files/24163952/Electronique.digitale.docx)
 
 # Signeaux II : 
 
