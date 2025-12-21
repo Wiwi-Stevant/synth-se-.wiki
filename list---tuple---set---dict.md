@@ -122,7 +122,7 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 
 ***
 
-# lamda
+# lambda
 c'est une fonction anonyme 
 ```py
 def plus_2(nbr):
@@ -130,7 +130,7 @@ def plus_2(nbr):
 ```
 =
 ```py
-lamda nbr : nbr +2
+lambda nbr : nbr +2
 ```
 
 ***
