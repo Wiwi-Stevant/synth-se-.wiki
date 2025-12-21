@@ -148,7 +148,7 @@ liste_trier = sorted(
 )
 print(list_trier)
 ```
-le resultat est les dict alice, bob, charlie
+`[{'nom': 'Alice', 'age': 30}, {'nom': 'Bob', 'age': 25}, {'nom': 'Charlie', 'age': 20}]`
 ### Explication : 
 * On cree une variable `liste_trier` qui vas contenir la liste `etudiants` trier de maniere décroisante grace a `sorted()`.  
 * Dans `sorted()` nous mettons 3 chose : 
