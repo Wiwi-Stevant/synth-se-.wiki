@@ -23,12 +23,12 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 
 ## Théorie : 
 * chap 1 -> 3 : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/elec-chap-1-a-3)
-* Eliott : [chap 1 -> 11](https://github.com/user-attachments/files/24163952/Electronique.digitale.docx)
+* Eliott chap 1 -> 11 : [télécharger la synthèse](https://github.com/user-attachments/files/24163952/Electronique.digitale.docx)
 
 # Signeaux II : 
 
 # Dev II
-* les trucs pour stoqué des [données de base](https://github.com/Wiwi-Stevant/synth-se-/wiki/list---tuple---set---dict)
+* les trucs pour stoqué des [données de base et autre](https://github.com/Wiwi-Stevant/synth-se-/wiki/list---tuple---set---dict)
 * [les class](https://github.com/Wiwi-Stevant/synth-se-/wiki/les-class)
 
 # Réseaux II : 
