@@ -104,3 +104,27 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 | tuple| ... | V | X | V | Séquence figée |
 | set | set | X | V | X | Éliminer doublons |
 | dict | object | V | V | Clés uniques | Associer clé → valeur|
+
+# fonction integrer 
+* `min()` -> valeur min
+* `max()` -> valeur max
+* `len()` -> longeur
+* `sum()` -> somme des valeur
+* `round()` -> 
+* `sorted()` -> retourne une liste trier
+* `type()` -> 
+* `isinstance()` -> 
+* `abs()` -> 
+* `any()` -> retourne `True` si au moin un element correspond
+* `all()` -> retourne `True` si tout les element correspondent
+
+# lamda
+c'est une fonction anonyme 
+```py
+def plus_2(nbr):
+    return nbr +2
+```
+=
+```py
+lamda nbr : nbr +2
+```
