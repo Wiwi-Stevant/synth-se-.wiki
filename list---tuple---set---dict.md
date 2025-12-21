@@ -105,6 +105,8 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 | set | set | X | V | X | Éliminer doublons |
 | dict | object | V | V | Clés uniques | Associer clé → valeur|
 
+***
+
 # fonction integrer 
 * `min()` -> valeur min
 * `max()` -> valeur max
@@ -118,6 +120,8 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 * `any()` -> retourne `True` si au moin un element correspond
 * `all()` -> retourne `True` si tout les element correspondent
 
+***
+
 # lamda
 c'est une fonction anonyme 
 ```py
@@ -128,3 +132,20 @@ def plus_2(nbr):
 ```py
 lamda nbr : nbr +2
 ```
+
+***
+
+# condition ternaire 
+moyens plus court d'ecrire des petite condition
+```py
+if (a > b):
+    return True
+else : 
+    return False
+```
+=
+```py
+True if a > b else False
+```
+
+***
