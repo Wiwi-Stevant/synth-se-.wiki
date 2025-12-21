@@ -107,6 +107,19 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 
 ***
 
+# lambda
+c'est une fonction anonyme 
+```py
+def plus_2(nbr):
+    return nbr +2
+```
+=
+```py
+lambda nbr : nbr +2
+```
+
+***
+
 # fonction integrer 
 * `min()` -> valeur min
 * `max()` -> valeur max
@@ -120,18 +133,41 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 * `any()` -> retourne `True` si au moin un element correspond
 * `all()` -> retourne `True` si tout les element correspondent
 
-***
+## exemple avec les lambda :
+```py
+etudiants = [
+    {"nom": "Bob", "age": 25},
+    {"nom": "Alice", "age": 30},
+    {"nom": "Charlie", "age": 20}
+]
 
-# lambda
-c'est une fonction anonyme 
-```py
-def plus_2(nbr):
-    return nbr +2
+liste_trier = sorted(
+    etudiants,
+    key=lambda x: x["age"],
+    reverse=True
+)
+print(list_trier)
 ```
-=
+le resultat est les dict alice, bob, charlie
+### Explication : 
+* On cree une variable `liste_trier` qui vas contenir la liste `etudiants` trier de maniere décroisante grace a `sorted()`.  
+* Dans `sorted()` nous mettons 3 chose : 
+  * la liste que nous voulons trié `etudiants`
+  * la fonction qui vas nous permettre de faire le tri `key`
+    * nous mettons une fonction `lambda` a l'interieur mais on peux tres bien mettre une fonction prédéfinis ou encore rien mettre pour faire une trie basique
+      * nous mettons la valeur `x` comme parametre (`lambda x : `) donc pour chaque element de `etudiants` vas être stocker dans **x**.
+      * ensuite nous mettons `x["age"]` pour indiquer ce que nous retournons (**ce qui vas être utiliser** pour le trie)
+  * un parametre (optionnel) qui vas donner des infos supplémentaires sur le tri 
+    * ici nous utilisons `reverse` que nous mettons a **True** pour inverser l'ordre du trie
+
+si on veux uniquement prendre le nom on dois rajouter 
 ```py
-lambda nbr : nbr +2
+nom = [x["nom"] for x in liste_trier]
+print(nom)
 ```
+`["Alice","Bob","Charlie"]`
+### Explication : 
+on choisi l'element que nous voulons dans la boucle (ici `x["nom"]` donc tout les noms) ensuite on fait la boucle sur toute la liste `liste_trier` et on met l'element dans la variable `nom`
 
 ***
 
