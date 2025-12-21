@@ -1,4 +1,4 @@
-# en cour de redaction. revenez plus tard
+# en cour de redaction. revenez plus tard. une autres synthèse temporaire existe en attendant [synthese par IA (non sûr)](url)
 
 # structure du code :
 le code est divisé en plusieurs partie : 
