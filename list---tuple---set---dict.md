@@ -28,6 +28,8 @@ let js_array = [1, 2, 2, "a"];
 * `.count(...)` -> donne nombre de fois que cette element se presante
 * `len(...)` -> donne la longeur de l'element
 
+***
+
 # tuple (n-uplet) :
 Python : comme une liste, mais immuable (on ne peut pas modifier les éléments).
 JS équivalent : pas d’équivalent direct → le plus proche est un Array gelé avec
@@ -42,6 +44,8 @@ const js_tuple_like = Object.freeze([1, 2, 3]);
 * `.index(...)` -> donne l'index d'une valeur
 * `.count(...)` -> donne nombre de fois que cette element se presante
 * `len(...)` -> donne la longeur de l'element
+
+***
 
 # set (ensemble) : 
 Python : collection non ordonnée, sans doublons.
@@ -63,6 +67,8 @@ let js_set = new Set([1, 2, 3, 3]);
 * `.discard(...)` -> ?
 * `.pop()` -> supprime un element **aléatoire** 
 * `.clear()` -> supprime tout le contenu
+
+***
 
 # dict (dictionnaire) :
 Python : structure clé → valeur, modifiable.
@@ -87,6 +93,8 @@ let js_map = new Map([["nom", "Alice"], ["age", 25]]);
 * `.values()` -> 
 * `.items()` -> donne (clées, vlaues)
 * `len(...)` -> 
+
+***
 
 # Tableau comparatif :
 
