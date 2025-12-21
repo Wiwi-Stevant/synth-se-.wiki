@@ -19,7 +19,7 @@ lien vers le [notebookLM TCP et UDP](https://notebooklm.google.com/notebook/ac67
 # Électronique Digital : 
 ## Pratique : 
 * Puce : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/Les-puces)
-* Structure code Pi Pico : [voir la synthese](https://github.com/Wiwi-Stevant/synth-se-/wiki/Pipico)
+* Structure code Pi Pico : [synthese par IA (non sûr)](https://github.com/Wiwi-Stevant/synth-se-/wiki/Pipico)
 * structure 2 [(plus qualitative)](https://github.com/Wiwi-Stevant/synth-se-/wiki/code-pour-pi-pico)
 
 ## Théorie : 
