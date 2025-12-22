@@ -31,22 +31,57 @@ Il est possible que tout sois initialisé en global (donc dans aucune fonction).
 from machine import Pin
 
 def init():
-    Led_Rouge = Pin(1,Pin.OUT)
+    Led = Pin(1,Pin.OUT)
 
-...
+init()
 ```
-Dans cette exemple, on dit que l'on met une Led rouge sur la Pin 1 (**attention** il faut regardé le numero qu'il y a apres le `GP`) ensuit on met le propriété `Pin.OUT` pour préciser que c'est une sortie. Nous mettrons presque tout le temps `Pin.OUT` sauf quand on voudra récupéré une valeur à l'intérieur du Pico.
+Dans cette exemple, on dit que l'on met une Led sur la Pin 1 (**attention** il faut regardé le numero qu'il y a apres le `GP`) ensuit on met le propriété `Pin.OUT` pour préciser que c'est une sortie. Nous mettrons presque tout le temps `Pin.OUT` sauf quand on voudra récupéré une valeur à l'intérieur du Pico.
 
 Si nous voulons initialisé beaucoup de Led qui utilise des Pins voisines nous pouvons aussi faire comme cela : 
 ```py
-# les imports
+from machine import Pin
+
 def init():
-    for i in range(4): # pin 0 à 3
+    for i in range(4): 
         led = Pin(i)
         led.init(Pin.OUT)
 
-...
+init()
 ```
+Explications : nous faisons une boucle de qui commence a 0 et qui finit a 3 (on indique le dernier nombre **non compris**). Ensuite on met la valeur de la boucle comme Pin utilisé et on finit par l'initialisé avec `init(Pin.OUT)`.
+
+### Changer la valeur d'une Pin : 
+pour changer la valeur d'une Pin nous utilisons `.value(<la valeur>)`.
+```py
+from machine import Pin
+
+def init():
+    Led = Pin(1,Pin.OUT)
+    Led.value(1)
+
+init()
+```
+Ici nous initialisons la Led `Led` puis nous lui appliquons la valeur 1, donc on l'alume. Si on met 0 la Led s'étains.
+
+### Code intéressant : 
+Voici un code qui permet d'afficher un nombre décimal en binaire grace a des Leds
+```py
+from machine import Pin
+
+def init(): # on on initialise les led 
+    for i in range(4): 
+        led = Pin(i)
+        led.init(Pin.OUT)
+
+def set_leds(): # on change la valeur des led
+    for i in range(4): # pin 0 à 3
+        led = Pin(i)
+        led.value( (x>>i)%2 )
+
+init()
+set_leds(<le nombre a mettre en binaire>)
+```
+Tout d'abord on initie les Leds au Pins de 0 a 3 grace a `init()`. Ensuite on utilise `set_leds()` pour passer sur toutes les Pins de 0 a 3 et 
 
 ## Time : 
 la differance entre sleep et Time viens du fait que utiliser `sleep(...)` met totalement le code ne pause tendit que `Time` lui laisse le code tourner ce qui nous permet d'executer du code même si nous attendons quelque chose. il est donc preferable d'utiliser time malgré sa complexité.
