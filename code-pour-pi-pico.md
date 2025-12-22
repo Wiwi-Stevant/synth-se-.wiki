@@ -25,6 +25,7 @@ from time import Time
 Le import précise quel fonction importé du module. Si on veux tout importer il faut écrire `import *`.
 
 ## Init() : 
+### initialisé des Leds : 
 La fonction `init()` vas nous permettre d'initialiser toutes les Pins importantes a utilisé comme les led, bouton ou autres.  
 Il est possible que tout sois initialisé en global (donc dans aucune fonction).
 ```py
@@ -50,6 +51,9 @@ init()
 ```
 Explications : nous faisons une boucle de qui commence a 0 et qui finit a 3 (on indique le dernier nombre **non compris**). Ensuite on met la valeur de la boucle comme Pin utilisé et on finit par l'initialisé avec `init(Pin.OUT)`.
 
+### Initialisé un bouton : 
+***
+
 ### Changer la valeur d'une Pin : 
 pour changer la valeur d'une Pin nous utilisons `.value(<la valeur>)`.
 ```py
@@ -63,7 +67,7 @@ init()
 ```
 Ici nous initialisons la Led `Led` puis nous lui appliquons la valeur 1, donc on l'alume. Si on met 0 la Led s'étains.
 
-### Code intéressant : 
+#### Code intéressant : 
 Voici un code qui permet d'afficher un nombre décimal en binaire grace a des Leds
 ```py
 from machine import Pin
@@ -73,7 +77,7 @@ def init(): # on on initialise les led
         led = Pin(i)
         led.init(Pin.OUT)
 
-def set_leds(): # on change la valeur des led
+def set_leds(x): # on change la valeur des led
     for i in range(4): # pin 0 à 3
         led = Pin(i)
         led.value( (x>>i)%2 )
@@ -81,7 +85,7 @@ def set_leds(): # on change la valeur des led
 init()
 set_leds(<le nombre a mettre en binaire>)
 ```
-Tout d'abord on initie les Leds au Pins de 0 a 3 grace a `init()`. Ensuite on utilise `set_leds()` pour passer sur toutes les Pins de 0 a 3 et 
+Tout d'abord on initie les Leds au Pins de 0 a 3 grace a `init()`. Ensuite on utilise `set_leds()` pour passer sur toutes les Pins de 0 a 3 et dans `led.value( (x>>i)%2 )` on convertit le nombre décimal placé dans `x` en binaire et on allume toute les Pins qu'il faut pour refaire le nombre en binaire.
 
 ## Time : 
 la differance entre sleep et Time viens du fait que utiliser `sleep(...)` met totalement le code ne pause tendit que `Time` lui laisse le code tourner ce qui nous permet d'executer du code même si nous attendons quelque chose. il est donc preferable d'utiliser time malgré sa complexité.
