@@ -4,6 +4,8 @@
 # Schéma du Raspberry P Pico 2 : 
 <img width="1291" height="802" alt="image" src="https://github.com/user-attachments/assets/b4159d74-1fcf-40e2-a929-f5b2b3abf64d" />
 
+***
+
 # Structure du code :
 le code est divisé en plusieurs partie : 
 * **les imports** -> on a besoin d'importer des fonctions qui ne sont pas directement intégré dans python (comme `machine`)
@@ -13,6 +15,8 @@ le code est divisé en plusieurs partie :
   * à intervalle régulier dans le temps
   * lors de la reception d'une donnée sur un des modules de communication du microcontrôleur
   * lorsque l'état logique change sur une broche en entrée (par exemple si on appuie sur un bouton connecté à une broche)
+
+***
 
 ## Les imports : 
 Il y a des fonction qui ne sont pas forcement dans python que nous devons importer pour coder sur le Pi Pico.
@@ -43,6 +47,7 @@ A compléter
 
 ```
 
+***
 
 ## Init() : 
 ### initialisé des Leds : 
@@ -111,6 +116,8 @@ set_leds(<le nombre a mettre en binaire>)
 ```
 Tout d'abord on initie les Leds au Pins de 0 a 3 grace a `init()`. Ensuite on utilise `set_leds()` pour passer sur toutes les Pins de 0 a 3 et dans `led.value( (x>>i)%2 )` on convertit le nombre décimal placé dans `x` en binaire et on allume toute les Pins qu'il faut pour refaire le nombre en binaire.
 
+***
+
 ## main_loop() : 
 ```
 
@@ -127,6 +134,8 @@ d'ailleurs nous les écrivons comme cela `while 1 : ` au lieu de `while True : `
 A compléter 
 
 ```
+
+***
 
 ## routines d'interruption : 
 ```
