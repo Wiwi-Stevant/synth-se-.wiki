@@ -1,6 +1,10 @@
 # en cour de redaction. revenez plus tard. une autres synthèse temporaire existe en attendant [synthese par IA (non sûr)](https://github.com/Wiwi-Stevant/synth-se-/wiki/Pipico)
 
-# structure du code :
+
+# Schéma du Raspberry P Pico 2 : 
+<img width="1291" height="802" alt="image" src="https://github.com/user-attachments/assets/b4159d74-1fcf-40e2-a929-f5b2b3abf64d" />
+
+# Structure du code :
 le code est divisé en plusieurs partie : 
 * **les imports** -> on a besoin d'importer des fonctions qui ne sont pas directement intégré dans python (comme `machine`)
 * `init()` -> ce qui doit être réalisé une seule fois au début.
@@ -23,6 +27,22 @@ from time import Time
 ...
 ```
 Le import précise quel fonction importé du module. Si on veux tout importer il faut écrire `import *`.
+
+### machine : 
+```
+
+A compléter 
+
+```
+
+### Time : 
+la differance entre sleep et Time viens du fait que utiliser `sleep(...)` met totalement le code ne pause tendit que `Time` lui laisse le code tourner ce qui nous permet d'executer du code même si nous attendons quelque chose. il est donc preferable d'utiliser time malgré sa complexité.
+```
+
+A compléter 
+
+```
+
 
 ## Init() : 
 ### initialisé des Leds : 
@@ -52,7 +72,11 @@ init()
 Explications : nous faisons une boucle de qui commence a 0 et qui finit a 3 (on indique le dernier nombre **non compris**). Ensuite on met la valeur de la boucle comme Pin utilisé et on finit par l'initialisé avec `init(Pin.OUT)`.
 
 ### Initialisé un bouton : 
-***
+```
+
+A compléter 
+
+```
 
 ### Changer la valeur d'une Pin : 
 pour changer la valeur d'une Pin nous utilisons `.value(<la valeur>)`.
@@ -87,10 +111,26 @@ set_leds(<le nombre a mettre en binaire>)
 ```
 Tout d'abord on initie les Leds au Pins de 0 a 3 grace a `init()`. Ensuite on utilise `set_leds()` pour passer sur toutes les Pins de 0 a 3 et dans `led.value( (x>>i)%2 )` on convertit le nombre décimal placé dans `x` en binaire et on allume toute les Pins qu'il faut pour refaire le nombre en binaire.
 
-## Time : 
-la differance entre sleep et Time viens du fait que utiliser `sleep(...)` met totalement le code ne pause tendit que `Time` lui laisse le code tourner ce qui nous permet d'executer du code même si nous attendons quelque chose. il est donc preferable d'utiliser time malgré sa complexité.
+## main_loop() : 
+```
 
-# Les boucle : 
+A compléter 
+
+```
+
+### Les boucle : 
 contrairement en python classique, il est conseillé d'utiliser des boucle infini.  
 d'ailleurs nous les écrivons comme cela `while 1 : ` au lieu de `while True : `  
 *les deux methode fonctionne mais dans les exemples du cours, c'est plus la première version qui est utilisé.*
+```
+
+A compléter 
+
+```
+
+## routines d'interruption : 
+```
+
+A compléter 
+
+```
