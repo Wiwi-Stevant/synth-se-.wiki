@@ -7,7 +7,6 @@ permettre à un client sans adresse *IP* de communiquer avec un serveur *DHCP*. 
 protocole supporte diverses architectures, y compris l'utilisation de relais *DHCP* et de
 multiples serveurs pour des réseaux complexes.
 
-[mon texte](https://chatgpt.com)
 
 # 3.1. Le service DHCP
 ## Rôle du service
