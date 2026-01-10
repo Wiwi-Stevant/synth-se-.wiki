@@ -231,6 +231,7 @@ interruptions valides (ex: `> 500 ms`).
 ```python    
 from machine import Pin
 import time, utime
+
 interrupt_flag=0
 debounce_time=0
 pin = Pin(4, Pin.IN, Pin.PULL_UP)
