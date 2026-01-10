@@ -52,11 +52,11 @@ Les programmes sont découpés en fonctions principales:
 # ce qui se fait 1! fois au début
 init()
 while 1: # ce qui se fait en permanence
-main_loop()
+    main_loop()
 # interruptions (exemples)
-def button_1_handler(): # routine lorsqu'on appuie sur le bouton 1
+    def button_1_handler(): # routine lorsqu'on appuie sur le bouton 1
 # ...
-def timer_1_handler(): # routine appellée à interval régulier
+    def timer_1_handler(): # routine appellée à interval régulier
 # ...
 # ...
 ```
@@ -76,9 +76,9 @@ pin_x = Pin(1,Pin.OUT) # pin_x désigne la pin 1 que l'on initialise en sortie
 #### Initialiser plusieurs LEDs (broches 0 à 3)
 ```python
 def init_leds():
-for i in range(4): # pin 0 à 3
-led = Pin(i)
-led.init(Pin.OUT)
+    for i in range(4): # pin 0 à 3
+        led = Pin(i)
+        led.init(Pin.OUT)
 ```
 ### Fixer les Sorties Logiques
 * Pour définir l'état logique d'une broche configurée en sortie:
@@ -86,9 +86,9 @@ led.init(Pin.OUT)
 #### Fixer l'état de quatre sorties à la fois
 ```python
 def set_leds(x):
-for i in range(4): # pin 0 à 3
-led = Pin(i)
-led.value( (x>>i)%2 ) # La broche i prend la valeur du bit i de x
+    for i in range(4): # pin 0 à 3
+        led = Pin(i)
+        led.value( (x>>i)%2 ) # La broche i prend la valeur du bit i de x
 ```
 ### Lire des Entrées Logiques (Bouton)
 * **Bouton poussoir**: Connecté à la broche **GPIO4** vers la masse.
@@ -98,11 +98,12 @@ led.value( (x>>i)%2 ) # La broche i prend la valeur du bit i de x
 #### Fonctions pour lire l'état du bouton
 ```python
 def init_button():
-button = Pin(4)
-button.init(mode=Pin.IN,pull=Pin.PULL_UP)
+    button = Pin(4)
+    button.init(mode=Pin.IN,pull=Pin.PULL_UP)
+
 def get_button():
-button = Pin(4)
-return button.value()
+    button = Pin(4)
+    return button.value()
 ```
 * **Important**: Pour une lecture continue, `get_button()` doit être appelée dans la
 `main_loop()`.
@@ -131,13 +132,13 @@ délai (dépend du temps d'exécution).
 from machine import Pin, Timer
 # global leds # Assume leds is defined globally or passed
 def timer_interrupt(timer1): # Fonction callback
-global leds
-leds = leds^15 # Inverse l'état des LEDs
-set_leds(leds)
+    global leds
+    leds = leds^15 # Inverse l'état des LEDs
+    set_leds(leds)
+
 def init_timer():
-timer1 = Timer()
-timer1.init(freq=2.0,mode=Timer.PERIODIC,callback=timer_interrupt) # Appelle à 2
-Hz
+    timer1 = Timer()
+    timer1.init(freq=2.0,mode=Timer.PERIODIC,callback=timer_interrupt) # Appelle à 2Hz
 ```
 ## Envois de Données
 * Utiliser la fonction `print()` pour envoyer des données (par exemple, vers la console
@@ -164,10 +165,10 @@ valeur entre 0 et 4095 (2^12-1).
 from machine import Pin, Timer, ADC
 # ...
 def timer_interrupt(timer1):
-TensionIn = ADC(0) # Broche ADC(0)
-lecture = TensionIn.read_u16()>>4 # Lecture sur 16 bits, puis décalage
-tensionV = (lecture)*3.3/ (2**12) # Calcul de la tension
-print("Tension : {:1.2f}V".format(tensionV))
+    TensionIn = ADC(0) # Broche ADC(0)
+    lecture = TensionIn.read_u16()>>4 # Lecture sur 16 bits, puis décalage
+    tensionV = (lecture)*3.3/ (2**12) # Calcul de la tension
+    print("Tension : {:1.2f}V".format(tensionV))
 # ...
 ```
 ## Sortie Analogique (PWM - Pulse Width Modulation)
@@ -227,23 +228,24 @@ handler=button_handler)`.
 * **Anti-rebond (Debouncing)**: Nécessaire pour éviter plusieurs déclenchements
 pour une seule pression. Utilise `time.ticks_ms()` pour implémenter un délai entre les
 interruptions valides (ex: `> 500 ms`).
-```python
+```python    
 from machine import Pin
 import time, utime
 interrupt_flag=0
 debounce_time=0
 pin = Pin(4, Pin.IN, Pin.PULL_UP)
 led = Pin(0, Pin.OUT)
+
 def button_handler(pin):
-global led, interrupt_flag, debounce_time
-if (time.ticks_ms()-debounce_time) > 500: # Anti-rebond
-debounce_time=time.ticks_ms()
-print("Interruption Detectée")
-led.toggle() # Change l'état de la LED
-pin.irq(trigger=Pin.IRQ_FALLING, handler=button_handler) # Interruption sur front
-descendant (appui)
+    global led, interrupt_flag, debounce_time
+    if (time.ticks_ms()-debounce_time) > 500: # Anti-rebond
+        debounce_time=time.ticks_ms()
+        print("Interruption Detectée")
+        led.toggle() # Change l'état de la LED
+
+pin.irq(trigger=Pin.IRQ_FALLING, handler=button_handler) # Interruption sur front descendant (appui)
 while True:
-utime.sleep_ms(500) # La boucle principale peut faire autre chose
+    utime.sleep_ms(500) # La boucle principale peut faire autre chose
 ```
 ## Pour Aller Plus Loin
 * Faire clignoter la LED embarquée sur la carte (GPIO25).
