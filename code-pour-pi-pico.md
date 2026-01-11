@@ -143,3 +143,26 @@ A compléter
 A compléter 
 
 ```
+***
+
+# Autres truc IMPORTANT !!!
+## ADC : 
+sert a mesurer une valeur a l'entrer d'une pin (on peux utiliser un potentiometre et ainsi récupéré sa valeur)
+* **TRES IMPORTANT** -> utiliser de l'ADC sur des pins pouvant servire a cela (regarder le schéma des pin pour voir les quels peuvent faire de l'ADC)  
+```
+
+A compléter 
+
+```
+***
+
+## PWM : 
+sert a généré des signaux a tres basse frequance pour par exemple géré la luminosité d'une led ou la vitesse d'un moteur.  pour les led la luminositer sera = a la moyenne entre les temps haut et bas du signal PWM.
+* **TRES IMPORTANT** -> utiliser du PWM sur des pins pouvant servire a cela (regarder le schéma des pin pour voir les quels peuvent faire du PWM)  
+<img width="1129" height="333" alt="image" src="https://github.com/user-attachments/assets/a412ae7e-2b19-4c2b-9937-9c5a248b890a" />
+
+```
+
+A compléter 
+
+```
