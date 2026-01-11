@@ -12,15 +12,14 @@ et logicielle. Il couvre également l'utilisation des interruptions sur les broc
 gestion réactive des événements.
 ## Présentation du Matériel
 * Le **Raspberry Pi Pico** est une carte à microcontrôleur conçue pour:
-* Accéder facilement aux broches du microcontrôleur **RP2040**.
-* Permettre la programmation directe via USB depuis un ordinateur.
-* Générer un signal d'horloge à quartz pour cadencer les instructions et compter le
+  * Accéder facilement aux broches du microcontrôleur **RP2040**.
+  * Permettre la programmation directe via USB depuis un ordinateur.
+  * Générer un signal d'horloge à quartz pour cadencer les instructions et compter le
 temps précisément.
 * **Microcontrôleur RP2040**:
-* Type **Cortex dual core**.
-* Architecture **RISC** (Reduced Instruction Set Computer), contrastant avec
-**CISC** (Complex Instruction Set Computer) comme les processeurs x86/x64.
-* Fait partie de la famille **ARM**, retrouvée dans smartphones, ordinateurs Apple
+  * Type **Cortex dual core**.
+  * Architecture **RISC** (Reduced Instruction Set Computer), contrastant avec **CISC** (Complex Instruction Set Computer) comme les processeurs x86/x64.
+  * Fait partie de la famille **ARM**, retrouvée dans smartphones, ordinateurs Apple
 récents, et systèmes Linux (hors MS Windows nécessitant souvent x86).
 * **Broches accessibles**: Visibles sur la carte, elles sont configurables comme entrée,
 sortie, port de communication série, entrée analogique, etc.
@@ -93,8 +92,8 @@ def set_leds(x):
 ### Lire des Entrées Logiques (Bouton)
 * **Bouton poussoir**: Connecté à la broche **GPIO4** vers la masse.
 * **Configuration**: Broche en entrée avec une **résistance de pull-up interne**.
-* Non pressé: État logique '1'.
-* Pressé: État logique '0'.
+  * Non pressé: État logique '1'.
+  * Pressé: État logique '0'.
 #### Fonctions pour lire l'état du bouton
 ```python
 def init_button():
@@ -109,11 +108,11 @@ def get_button():
 `main_loop()`.
 ## Opérations Logiques
 * Opérateurs bit-à-bit en Python:
-* `<<`: Décalage à gauche
-* `>>`: Décalage à droite
-* `|`: OR
-* `&`: AND
-* `^`: XOR (Ou exclusif)
+  * `<<`: Décalage à gauche
+  * `>>`: Décalage à droite
+  * `|`: OR
+  * `&`: AND
+  * `^`: XOR (Ou exclusif)
 * Exemple: `x=x^15` change l'état de tous les bits (si `x` est sur 4 bits). `x=x^5`
 changerait l'état des bits 0, 2 et 3 (car 5 = `0101` en binaire).
 ## Aspects Temporels
@@ -121,8 +120,8 @@ changerait l'état des bits 0, 2 et 3 (car 5 = `0101` en binaire).
 * **Méthode peu précise**: Utiliser une boucle `for` (`lose_some_time()`) pour un
 délai (dépend du temps d'exécution).
 * **Méthode précise mais bloquante**: Utiliser le package `utime`.
-* `utime.sleep_ms(500)`: Pause l'exécution pendant 500 millisecondes.
-* **Inconvénient**: Bloque le processeur, inadapté pour les tâches multiples.
+  * `utime.sleep_ms(500)`: Pause l'exécution pendant 500 millisecondes.
+  * **Inconvénient**: Bloque le processeur, inadapté pour les tâches multiples.
 ### Interruptions par Minuteur (Timers)
 * **Solution privilégiée pour le multitâche**.
 * Permet d'appeler une fonction "callback" à une fréquence définie.
@@ -156,9 +155,9 @@ connectées à un **ADC** interne.
 fort** d'une variable 16 bits.
 * **Lecture**: `read_u16()` renvoie une valeur sur 16 bits.
 * **Calcul de tension**:
-* Décaler le résultat de **4 positions vers la droite** (`>>4`) pour obtenir une
+  * Décaler le résultat de **4 positions vers la droite** (`>>4`) pour obtenir une
 valeur entre 0 et 4095 (2^12-1).
-* `tensionV = (lecture_decalée) * 3.3 / (2**12)` (0V pour 0, 3.3V pour 4095).
+  * `tensionV = (lecture_decalée) * 3.3 / (2**12)` (0V pour 0, 3.3V pour 4095).
 * Importe `ADC` du package `machine`.
 #### Exemple de lecture analogique
 ```python
@@ -222,9 +221,9 @@ d'état.
 broche.
 * Configure une interruption (`irq`) sur une broche: `pin.irq(trigger=Pin.IRQ_FALLING,
 handler=button_handler)`.
-* `trigger=Pin.IRQ_FALLING`: Déclenche l'interruption sur une transition de 1 à 0
+  * `trigger=Pin.IRQ_FALLING`: Déclenche l'interruption sur une transition de 1 à 0
 (lorsqu'un bouton avec pull-up est pressé).
-* `handler`: Fonction de rappel exécutée lors de l'interruption.
+  * `handler`: Fonction de rappel exécutée lors de l'interruption.
 * **Anti-rebond (Debouncing)**: Nécessaire pour éviter plusieurs déclenchements
 pour une seule pression. Utilise `time.ticks_ms()` pour implémenter un délai entre les
 interruptions valides (ex: `> 500 ms`).
