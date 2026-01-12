@@ -191,14 +191,14 @@ from machine import Pin, PWM
 # ...
 def init():
 # ...
-pwm0 = PWM(Pin(0)) # Création d'un objet PWM lié à la broche 0
-pwm0.freq(20) # Configuration de la fréquence (ex: 20 Hz)
+    pwm0 = PWM(Pin(0)) # Création d'un objet PWM lié à la broche 0
+    pwm0.freq(20) # Configuration de la fréquence (ex: 20 Hz)
 # ...
 def main_loop():
 # ...
-duty_cycle = 90 # Exemple
-pwm0 = PWM(Pin(0)) # Re-obtenir l'objet PWM (ou le passer globalement)
-pwm0.duty_u16( int(duty_cycle*65535/100) ) # Duty cycle dans la plage 0-65535
+    duty_cycle = 90 # Exemple
+    pwm0 = PWM(Pin(0)) # Re-obtenir l'objet PWM (ou le passer globalement)
+    pwm0.duty_u16( int(duty_cycle*65535/100) ) # Duty cycle dans la plage 0-65535
 # ...
 ```
 ## Dimmer (PWM + ADC)
