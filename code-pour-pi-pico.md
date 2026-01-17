@@ -33,10 +33,16 @@ from time import Time
 Le import précise quel fonction importé du module. Si on veux tout importer il faut écrire `import *`.
 
 ### machine : 
+comme dit plus tot, machine est la librairie qui set entre autres a initialiser les pins du pi pico
+```py
+from machine import Pin 
+pin_x = Pin(1)          # pin_x désigne la pin 1 
+pin_x.init(Pin.OUT)     # que l'on configure en sorie
 ```
-
-A compléter 
-
+ou, en utilisant uniquement le constructeur.
+```py
+from machine import Pin 
+pin_x = Pin(1,Pin.OUT)  # pin_x désigne la pin 1 que l'on initialise en sortie
 ```
 
 ### Time : 
