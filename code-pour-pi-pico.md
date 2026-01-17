@@ -191,7 +191,30 @@ while 1:
   * donc la led sera tres lumineuse
 ***
 ## Dimmer (PWM + ADC) :
+```py
+def timer_interrupt(timer1):
+    tension_in = ADC(0)
+    duty_cycle = tension_in.read_u16()
+    print(duty_cycle)
+    pwm0 = PWM(Pin(0))
+    pwm0.duty_u16( duty_cycle )
 
+def init_timer():
+    timer1 = Timer()
+    timer1.init(freq=2,mode=Timer.PERIODIC,callback=timer_interrupt)
+
+def init():
+    init_leds()
+    init_timer()
+    pwm0 = PWM(Pin(0))
+    pwm0.freq(1000)
+
+def main_loop():
+    utime.sleep_ms(100)
+
+while 1:
+    main_loop()
+```
 ***
 
 ## Autres codes du cours : 
