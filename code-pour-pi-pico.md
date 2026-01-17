@@ -33,17 +33,8 @@ from time import Time
 Le import précise quel fonction importé du module. Si on veux tout importer il faut écrire `import *`.
 
 ### machine : 
-comme dit plus tot, machine est la librairie qui set entre autres a initialiser les pins du pi pico
-```py
-from machine import Pin 
-pin_x = Pin(1)          # pin_x désigne la pin 1 
-pin_x.init(Pin.OUT)     # que l'on configure en sorie
-```
-ou, en utilisant uniquement le constructeur.
-```py
-from machine import Pin 
-pin_x = Pin(1,Pin.OUT)  # pin_x désigne la pin 1 que l'on initialise en sortie
-```
+comme dit plus tot, machine est la librairie qui set entre autres a initialiser les pins du pi pico ou encore faire du PWM et de l'ADC.
+j'en reparlerais plus en détail plus tard
 
 ### Time : 
 la differance entre sleep et Time viens du fait que utiliser `sleep(...)` met totalement le code ne pause tendit que `Time` lui laisse le code tourner ce qui nous permet d'executer du code même si nous attendons quelque chose. il est donc preferable d'utiliser time malgré sa complexité.
