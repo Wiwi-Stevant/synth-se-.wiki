@@ -250,7 +250,7 @@ while fonction_quand_on_appuie_sur_le_bouton()
     while 1 :
         # du code
 ```
-  * la le probleme c'est que la boucle infinie dois être au dessus de la boucle de la fonction car la boucle de fonction ne vas jamais s'enclancher et si par miracle elle s'active on restera bloqué dans la boucle infini.
+    * la le probleme c'est que la boucle infinie dois être au dessus de la boucle de la fonction car la boucle de fonction ne vas jamais s'enclancher et si par miracle elle s'active on restera bloqué dans la boucle infini.
 ```py
 # correction 
 
