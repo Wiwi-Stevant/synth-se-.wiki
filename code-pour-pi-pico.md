@@ -176,3 +176,13 @@ def main_loop():
     pwm0.duty_u16( int(duty_cycle*65535/100) ) # Duty cycle dans la plage 0-65535
 # ...
 ```
+***
+## Dimmer (PWM + ADC) :
+
+***
+
+## Autres codes du cours : 
+
+***
+
+## potentielles Erreures : 
