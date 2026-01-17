@@ -149,10 +149,29 @@ A compléter
 ## ADC : 
 sert a mesurer une valeur a l'entrer d'une pin (on peux utiliser un potentiometre et ainsi récupéré sa valeur)
 * **TRES IMPORTANT** -> utiliser de l'ADC sur des pins pouvant servire a cela (regarder le schéma des pin pour voir les quels peuvent faire de l'ADC)  
-```
+```py
+from machine import Pin, Timer, ADC
+import utime
 
-A compléter 
+def timer_interrupt(timer1):
+     TensionIn = ADC(0)
+     lecture = TensionIn.read_u16()>>4
+     tensionV = (lecture)*3.3/ (2**12)
+     print("Tension : {:1.2f}V  ({:016b}, {:d})".format(tensionV,lecture,lecture))
 
+def init_timer():
+     timer1 = Timer()
+     timer1.init(freq=2.0, mode=Timer.PERIODIC,callback=timer_interrupt)
+
+def init():
+     init_timer()
+
+def main_loop():
+     utime.sleep_ms(500) # rien d'utile ici pour le moment
+
+init() 
+while 1:
+     main_loop()
 ```
 ***
 
