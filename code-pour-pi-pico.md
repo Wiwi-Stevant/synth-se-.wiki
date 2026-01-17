@@ -259,3 +259,4 @@ while 1 :
         # du code
 ```
 * probleme de frequance (le code s'execute trop vite ? pas de timer ? )
+* fonction nn appeler (on créé une fonction mais elle n'est jamais appelé dans le code)
