@@ -241,3 +241,21 @@ while 1:
 ***
 
 ## potentielles Erreures : 
+* Pin non définie, la pin pour la LED / Button n'est pas bien défini. (`Led = Pin(1,Pin.OUT)`)
+* bloqué dans une boucle non voulue 
+```py
+# debut du code avec tt les truc
+
+while fonction_quand_on_appuie_sur_le_bouton()
+    while 1 :
+        # du code
+```
+  * la le probleme c'est que la boucle infinie dois être au dessus de la boucle de la fonction car la boucle de fonction ne vas jamais s'enclancher et si par miracle elle s'active on restera bloqué dans la boucle infini.
+```py
+# correction 
+
+while 1 : 
+    while fonction_quand_on_appuie_sur_le_bouton() :
+        # du code
+```
+* probleme de frequance (le code s'execute trop vite ? pas de timer ? )
