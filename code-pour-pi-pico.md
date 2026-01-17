@@ -156,13 +156,23 @@ A compléter
 ```
 ***
 
-## PWM : 
+## PWM (Pulse Width Modulation) : 
 sert a généré des signaux a tres basse frequance pour par exemple géré la luminosité d'une led ou la vitesse d'un moteur.  pour les led la luminositer sera = a la moyenne entre les temps haut et bas du signal PWM.
 * **TRES IMPORTANT** -> utiliser du PWM sur des pins pouvant servire a cela (regarder le schéma des pin pour voir les quels peuvent faire du PWM)  
 <img width="1129" height="333" alt="image" src="https://github.com/user-attachments/assets/a412ae7e-2b19-4c2b-9937-9c5a248b890a" />
 
-```
-
-A compléter 
-
+```py
+from machine import Pin, PWM
+# ...
+def init():
+# ...
+    pwm0 = PWM(Pin(0)) # Création d'un objet PWM lié à la broche 0
+    pwm0.freq(20) # Configuration de la fréquence (ex: 20 Hz)
+# ...
+def main_loop():
+# ...
+    duty_cycle = 90 # Exemple
+    pwm0 = PWM(Pin(0)) # Re-obtenir l'objet PWM (ou le passer globalement)
+    pwm0.duty_u16( int(duty_cycle*65535/100) ) # Duty cycle dans la plage 0-65535
+# ...
 ```
