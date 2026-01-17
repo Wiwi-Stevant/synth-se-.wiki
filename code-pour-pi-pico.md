@@ -173,23 +173,26 @@ init()
 while 1:
      main_loop()
 ```
-`from io import *` on importe toutes les fonctions utile (machine, Timer, …)  
+```py
+from io import * #on importe toutes les fonctions utile (machine, Timer, …)
 
-`def timer interrupt(timer1):` fonction qui est appelée toute seule part le truc en rouge   
-`    TensionIn = ADC(0)` on défini une variable sur la pin ADC0 (Pin spécial (GP26))  
-`    lecture = TensionIn.read_u16()` on lit la valeur (tension) qu’il y a sur la pin ADC0  
-`    tensionV = (lecture)*3.3/ 65535` on transforme la valeur (u16) en équivalent voltes  
-`    print("Tension : {:1.2f} V ({:016b}, {:d})".format(tensionV,lecture,lecture))`  
-Affiche : « Tension : la tension avec 2nbr après la virgule V (valeur ADC en 16 bits, valeur ADC en descimal) »  
+def timer interrupt(timer1): #fonction qui est appelée toute seule part le truc en rouge 
+    TensionIn = ADC(0) # on défini une variable sur la pin ADC0 (Pin spécial (GP26))
+    lecture = TensionIn.read_u16() #on lit la valeur (tension) qu’il y a sur la pin ADC0
+    tensionV = (lecture)*3.3/ 65535 #on transforme la valeur (u16) en équivalent voltes
+    print("Tension : {:1.2f} V ({:016b}, {:d})".format(tensionV,lecture,lecture))
+#Affiche : « Tension : la tension avec 2nbr après la virgule V (valeur ADC en 16 bits, valeur ADC en descimal) »
 
-`def init_timer():` on crée une fonction init_timer  
-`    timer1 = Timer()` on crée une variable en la transformant en timer   
-`    timer1.init(freq=2.0,  toutes les 2 seconde, mode=Timer.PERIODIC, callback=timer_interrupt)`  
-On le relance à chaque fois qu’il est fini, on appel la fonction timer truc  
+def init_timer(): #on crée une fonction init_timer
+    timer1 = Timer() #on crée une variable en la transformant en timer 
+    timer1.init(freq=2.0,  toutes les 2 seconde,
+        mode=Timer.PERIODIC, callback=timer_interrupt)
+#On le relance à chaque fois qu’il est fini, on appel la fonction timer truc
 
-`init_timer()` on appel la fonction qui crée le timer  
-`while 1:` on fait une boucle infini  
-`    pass` qui ne fait absolument RIEN  
+init_timer() #on appel la fonction qui crée le timer
+while 1: #on fait une boucle infini
+    pass #qui ne fait absolument RIEN
+```
 
 ***
 
