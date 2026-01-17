@@ -173,6 +173,7 @@ init()
 while 1:
      main_loop()
 ```
+### code potentielle qui pourrait y avoir sur base du code d'au dessus : 
 ```py
 from io import * #on importe toutes les fonctions utile (machine, Timer, …)
 
@@ -193,6 +194,9 @@ init_timer() #on appel la fonction qui crée le timer
 while 1: #on fait une boucle infini
     pass #qui ne fait absolument RIEN
 ```
+Résumé du code, toute les 2 seconde on affiche la tension qu’il y a sur le pin ADC(0) (GP(26))
+Dans ce style là :
+`Tension : 1.65 V (1000000000000000, 32768)`
 
 ***
 
