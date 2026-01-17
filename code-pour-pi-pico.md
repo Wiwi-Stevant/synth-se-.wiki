@@ -163,19 +163,32 @@ sert a généré des signaux a tres basse frequance pour par exemple géré la l
 
 ```py
 from machine import Pin, PWM
-# ...
+import utime
+
 def init():
-# ...
-    pwm0 = PWM(Pin(0)) # Création d'un objet PWM lié à la broche 0
-    pwm0.freq(20) # Configuration de la fréquence (ex: 20 Hz)
-# ...
+     init_leds()
+     init_button()
+     pwm0 = PWM(Pin(0))      # création d'un objet PWM lié à la broche 0
+     pwm0.freq(20)           # configuration de la fréquence
+
 def main_loop():
-# ...
-    duty_cycle = 90 # Exemple
-    pwm0 = PWM(Pin(0)) # Re-obtenir l'objet PWM (ou le passer globalement)
-    pwm0.duty_u16( int(duty_cycle*65535/100) ) # Duty cycle dans la plage 0-65535
-# ...
+     if get_button():
+         duty_cycle = 10
+     else:
+         duty_cycle = 90
+
+    pwm0 = PWM(Pin(0))
+     pwm0.duty_u16( int(duty_cycle*65535/100) )    # duty cycle dans la plage 0-65535
+     utime.sleep_ms(100)
+
+init() 
+while 1:
+     main_loop()
 ```
+* `duty_cycle` est exprimé en pourcentage
+* 90 signifie :
+  * le signal est actif 90 % du temps
+  * donc la led sera tres lumineuse
 ***
 ## Dimmer (PWM + ADC) :
 
