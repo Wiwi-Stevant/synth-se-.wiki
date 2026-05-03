@@ -5,4 +5,4 @@
 | 3   | Serveur         | Accès non limité depuis le réseau interne | Intrusion dans le système | moyenne     | Fort                                           | Elevé                | Sécurisation des VPS et isolation des services |
 | 4 | Serveur | Perte d'une machine hote | Plus d'accès au VPS manager | moyenne | Faible (container "autonome") | Faible | Donner l'acces de tout les VPS à tout le groupe |
 | 5 | Serveur | Attaque par déni de service | Déni de service | Faible | Faible (OVH protège nos VPS) | Faible | Augmenter les réplicas des nos container et ajouter des managers |
-| 6 | Serveur |  |  |  |  |  | Mise en place de ficher / scripts de configurations pour tout rétablir rapidement |
+| 6 | Serveur | Erreur humaine | Perte de l'infrastructure | Faible | Elevé | Moyenne | Mise en place de ficher / scripts de configurations pour tout rétablir rapidement |
